@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StageResultUI : MonoBehaviour
+public class StagePanelUI : MonoBehaviour
 {
     [Header("참조")]
     [SerializeField] private StageManager stage;
@@ -8,6 +8,7 @@ public class StageResultUI : MonoBehaviour
     [Header("패널")]
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject gameClearPanel;
+    [SerializeField] private GameObject pausePanel;
 
     void OnEnable()
     {
@@ -28,11 +29,16 @@ public class StageResultUI : MonoBehaviour
     {
         bool isGameOver = state == StageState.GameOver;
         bool isGameClear = state == StageState.GameClear;
+        bool isPaused = state == StageState.Pause;
 
         gameOverPanel.SetActive(isGameOver);
         gameClearPanel.SetActive(isGameClear);
+        pausePanel.SetActive(isPaused);
 
-        if (isGameClear || isGameOver)
+        if (isGameClear || isGameOver || isPaused)
             CursorController.Show();
+        else if (state == StageState.Playing)
+            CursorController.Hide();
     }
+
 }
