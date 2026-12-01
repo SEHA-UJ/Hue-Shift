@@ -1983,7 +1983,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2455819402501869678, guid: 52ccef25e2594e14581efb7909156d01, type: 3}
       propertyPath: m_Name
-      value: ResultPanel_GaneClear
+      value: ResultPanel_GameClear
       objectReference: {fileID: 0}
     - target: {fileID: 2455819402501869678, guid: 52ccef25e2594e14581efb7909156d01, type: 3}
       propertyPath: m_IsActive

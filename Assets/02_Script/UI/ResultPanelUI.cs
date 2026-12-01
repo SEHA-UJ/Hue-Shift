@@ -9,8 +9,11 @@ public class ResultPanelUI : MonoBehaviour
 
     void Awake()
     {
-        retryBtn.onClick.AddListener(HandleRetryClicked);
-        lobbyBtn.onClick.AddListener(HandleLobbyClicked);
+        if (retryBtn != null)
+            retryBtn.onClick.AddListener(HandleRetryClicked);
+
+        if (lobbyBtn != null)
+            lobbyBtn.onClick.AddListener(HandleLobbyClicked);
     }
 
     private void HandleRetryClicked()
