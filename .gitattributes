@@ -28,3 +28,5 @@
 # 내비메시·라이트맵 (굽기 결과물, 바이너리)
 Assets/**/NavMesh*.asset filter=lfs diff=lfs merge=lfs -text
 Assets/**/LightingData.asset filter=lfs diff=lfs merge=lfs -text
+# TMP 폰트 에셋
+Assets/**/*SDF*.asset filter=lfs diff=lfs merge=lfs -text

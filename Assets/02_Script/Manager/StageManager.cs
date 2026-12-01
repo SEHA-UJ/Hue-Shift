@@ -112,15 +112,16 @@ public class StageManager : MonoBehaviour
             RequestLoad(nextScene);
             return;
         }
+
+        // 다음 스테이지가 없다 = 마지막
+        ChangeState(StageState.GameClear);
     }
 
-    [ContextMenu("테스트: 재시도")]
     public void Retry()
     {
         RequestLoad(gameObject.scene.name);
     }
 
-    [ContextMenu("테스트: 로비로")]
     public void GoToLobby()
     {
         RequestLoad(Catalog.LobbyScene);

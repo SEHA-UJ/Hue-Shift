@@ -11,7 +11,7 @@ public class SceneField
 #if UNITY_EDITOR
     public void SyncName()
     {
-        if (sceneName == null)
+        if (sceneAsset == null)
         {
             sceneName = "";
             return;
