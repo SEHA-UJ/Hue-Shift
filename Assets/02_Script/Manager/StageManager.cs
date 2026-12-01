@@ -137,4 +137,33 @@ public class StageManager : MonoBehaviour
 
         GameManager.Instance.LoadScene(sceneName);
     }
+
+    public void TogglePause()
+    {
+        if (CurrentState == StageState.Playing)
+            Pause();
+        else if (CurrentState == StageState.Pause)
+            Resume();
+    }
+
+    public void Pause()
+    {
+        if (CurrentState != StageState.Playing)
+            return;
+
+        if (GameManager.Instance != null && GameManager.Instance.CurrentPhase != GamePhase.Stage)
+            return;
+
+        Time.timeScale = 0f;
+        ChangeState(StageState.Pause);
+    }
+
+    public void Resume()
+    {
+        if (CurrentState != StageState.Pause)
+            return;
+
+        Time.timeScale = 1f;
+        ChangeState(StageState.Playing);
+    }
 }
