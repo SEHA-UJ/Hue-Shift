@@ -18,5 +18,5 @@ MonoBehaviour:
   stageScenes:
   - sceneAsset: {fileID: 102900000, guid: 2c52cb78af116a143bb9a39aca888eb5, type: 3}
     sceneName: TestScene
-  - sceneAsset: {fileID: 102900000, guid: 17089b69dda21254181a25b1403fabc8, type: 3}
+  - sceneAsset: {fileID: 102900000, guid: 16efaea8eecff584da155b760618a1bc, type: 3}
     sceneName: TestScene_2
