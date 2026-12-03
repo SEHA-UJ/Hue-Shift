@@ -135,7 +135,7 @@ public class StageManager : MonoBehaviour
             return;
         }
 
-        GameManager.Instance.LoadScene(sceneName);
+        GameManager.Instance.Loader.LoadScene(sceneName);
     }
 
     public void TogglePause()

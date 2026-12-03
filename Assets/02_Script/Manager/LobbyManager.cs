@@ -5,6 +5,7 @@ public class LobbyManager : MonoBehaviour
 {
     [Header("씬 진행")]
     [SerializeField] private SceneCatalog catalog;
+    [SerializeField] private SceneTransitionData startTransition;
     
     void Start()
     {
@@ -22,10 +23,10 @@ public class LobbyManager : MonoBehaviour
             return;
         }
 
-        GameManager.Instance.LoadScene(catalog.FirstStage);
+        GameManager.Instance.Loader.LoadScene(catalog.FirstStage, startTransition);
     }
 
-    public void QuitGmae()
+    public void QuitGame()
     {
     #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

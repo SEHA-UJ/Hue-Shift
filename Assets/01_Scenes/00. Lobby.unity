@@ -1089,6 +1089,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1216103769}
   - component: {fileID: 1216103768}
+  - component: {fileID: 1216103770}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1108,7 +1109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c44eace9acb5da49a1cb50a79d76586, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  fadePrefab: {fileID: -362119217097188411, guid: 22e3813e238b3f142a38c18f603f8c71, type: 3}
 --- !u!4 &1216103769
 Transform:
   m_ObjectHideFlags: 0
@@ -1124,6 +1124,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1216103770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216103767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2fffc7f9a52144e868bb12bdc74c81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
+  screenPrefab: {fileID: -362119217097188411, guid: 22e3813e238b3f142a38c18f603f8c71, type: 3}
+  defaultTransition: {fileID: 11400000, guid: 2305fd6a9c09b3f4995361aa86311160, type: 2}
 --- !u!1 &1319905980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1281,6 +1295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyManager
   catalog: {fileID: 11400000, guid: 660e299ec1988364e9e6f1d440aec2fc, type: 2}
+  startTransition: {fileID: 11400000, guid: edec295a391883643a4a909749cf1600, type: 2}
 --- !u!4 &1326989529
 Transform:
   m_ObjectHideFlags: 0

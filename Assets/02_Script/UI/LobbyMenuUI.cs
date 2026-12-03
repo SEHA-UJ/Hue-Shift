@@ -27,6 +27,6 @@ public class LobbyMenuUI : MonoBehaviour
 
     private void HandleQuitClicked()
     {
-        lobby.QuitGmae();
+        lobby.QuitGame();
     }
 }
