@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 
 public class StageManager : MonoBehaviour
 {
@@ -9,13 +10,9 @@ public class StageManager : MonoBehaviour
     
     [Header("씬 오브젝트")]
     [SerializeField] private PlayerState player;
-    [SerializeField] private KeyItem key;
-    [SerializeField] private GoalPoint goal;
 
     [Header("게임오버")]
     [SerializeField] private float gameOverDelay = 2f;
-
-    private bool hasKey;
 
     public StageState CurrentState { get; private set; } = StageState.Playing;
 
@@ -43,25 +40,11 @@ public class StageManager : MonoBehaviour
     void OnEnable()
     {
         player.OnDied += HandlePlayerDied;
-
-        if (key != null)
-            key.OnCollected += HandleKeyCollected;
-
-        if (goal != null)
-            goal.OnPlayerEntered += HandleGoalEntered;
-
     }
 
     void OnDisable()
     {
         player.OnDied -= HandlePlayerDied;
-
-        // 열쇠는 먹으면 사라지니까, 이미 없으면 해제할 것도 없다
-        if (key != null)
-            key.OnCollected -= HandleKeyCollected;
-
-        if (goal != null)
-            goal.OnPlayerEntered -= HandleGoalEntered;
     }
 
     public void ChangeState(StageState newState)
@@ -81,30 +64,39 @@ public class StageManager : MonoBehaviour
     private IEnumerator GameOverRoutine()
     {
         yield return new WaitForSeconds(gameOverDelay);
+
+        if (CurrentState != StageState.Playing)
+            yield break;
+
         ChangeState(StageState.GameOver);
     }
 
-    private void HandleKeyCollected()
+    public IEnumerator PlayCutscene(PlayableDirector cutscene)
     {
-        hasKey = true;
-        Debug.Log("[StageManager] 열쇠 획득");
+        if (cutscene == null) yield break;
+
+        if (CurrentState != StageState.Playing) yield break;
+
+        ChangeState(StageState.Cutscene);
+        cutscene.Play();
+
+        yield return new WaitForSeconds((float)cutscene.duration);
     }
 
-    private void HandleGoalEntered()
+    public void EndCutScene()
     {
-        if (!hasKey)
-        {
-            // "열쇠가 필요합니다" 안내 UI로 바꿀 자리
-            Debug.Log("[StageManager] 열쇠가 필요합니다");
-            return;
-        }
+        if (CurrentState != StageState.Cutscene) return;
+
+        ChangeState(StageState.Playing);
+    }
+
+    public void CompleteStage()
+    {
+        // 게임오버·일시정지 중에 들어온 클리어 요청은 무시
+        if (CurrentState != StageState.Playing && CurrentState != StageState.Cutscene) return;
 
         ChangeState(StageState.StageClear);
-        NextStage();
-    }
 
-    private void NextStage()
-    {
         string nextScene;
 
         if (Catalog.TryGetNextStage(gameObject.scene.name, out nextScene))
@@ -113,7 +105,7 @@ public class StageManager : MonoBehaviour
             return;
         }
 
-        // 다음 스테이지가 없다 = 마지막
+        // 다음 스테이지가 없다 = 마지막 (보스 스테이지)
         ChangeState(StageState.GameClear);
     }
 

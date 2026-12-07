@@ -6,22 +6,16 @@ using UnityEngine;
 public class BossController : MonoBehaviour
 {
     [Header("연출 및 전투 대기 시간")]
-    [SerializeField] private float encounterDuration = 3f;
-    [SerializeField] private float deathDuration = 3f;
     [SerializeField] private float staggerDuration = 3f;
     [SerializeField] private float phaseChangeDuration  = 3f;
 
-    private bool hasStarted;
-
     private BossState state;
-    private BossAction currentAction = BossAction.Encounter;
+    private BossAction currentAction = BossAction.Standby;
     private Coroutine actionRoutine;
 
     public BossAction CurrentAction { get { return currentAction; } }
 
     public event Action<BossAction> OnActionChanged;
-    public event Action OnEncounterFinished;
-    public event Action OnDeathFinished;
 
     void Awake()
     {
@@ -41,12 +35,11 @@ public class BossController : MonoBehaviour
     }
 
     [ContextMenu("테스트: 조우 시작")]
-    public void StartEncounter()
+    public void StartCombat()
     {
-        if (hasStarted) return;
+        if (currentAction != BossAction.Standby) return;
 
-        hasStarted = true;
-        ChangeAction(BossAction.Encounter);
+        ChangeAction(BossAction.Combat);
     }
 
     private void HandleSubHpDepleted()
@@ -73,9 +66,6 @@ public class BossController : MonoBehaviour
 
         switch (currentAction)
         {
-            case BossAction.Encounter: 
-                actionRoutine = StartCoroutine(EncounterRoutine());
-                break;
             case BossAction.Combat: 
                 actionRoutine = StartCoroutine(CombatRoutine());
                 break;
@@ -86,21 +76,10 @@ public class BossController : MonoBehaviour
                 actionRoutine = StartCoroutine(PhaseChangeRoutine());
                 break;
             case BossAction.Dead: 
-                actionRoutine = StartCoroutine(DeadRoutine());
+                // 스킬이 만든 오브젝트 정리
                 break;
         }
         
-    }
-
-    private IEnumerator EncounterRoutine()
-    {
-        state.SetInvincible(true);
-
-        yield return new WaitForSeconds(encounterDuration);
-
-        state.SetInvincible(false);
-        OnEncounterFinished?.Invoke();
-        ChangeAction(BossAction.Combat);
     }
 
     private IEnumerator CombatRoutine()
@@ -131,12 +110,5 @@ public class BossController : MonoBehaviour
         state.AdvancePhase();
         state.SetInvincible(false);
         ChangeAction(BossAction.Combat);
-    }
-
-    private IEnumerator DeadRoutine()
-    {
-        yield return new WaitForSeconds(deathDuration);
-
-        OnDeathFinished?.Invoke();
     }
 }

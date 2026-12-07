@@ -21,6 +21,6 @@ public enum EnemyAction
 
 public enum BossAction
 {
-    Encounter, Combat, Stagger, PhaseChange, Dead
+    Standby, Combat, Stagger, PhaseChange, Dead
 }
 
