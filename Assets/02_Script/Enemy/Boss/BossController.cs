@@ -15,12 +15,12 @@ public class BossController : MonoBehaviour
 
     private BossState state;
     private BossAction currentAction = BossAction.Encounter;
-    private Coroutine actionRoutin;
+    private Coroutine actionRoutine;
 
     public BossAction CurrentAction { get { return currentAction; } }
 
     public event Action<BossAction> OnActionChanged;
-    public event Action OnEncounterFinisted;
+    public event Action OnEncounterFinished;
     public event Action OnDeathFinished;
 
     void Awake()
@@ -61,10 +61,10 @@ public class BossController : MonoBehaviour
     {
         if (currentAction == BossAction.Dead) return;
 
-        if (actionRoutin != null)
+        if (actionRoutine != null)
         {
-            StopCoroutine(actionRoutin);
-            actionRoutin = null;
+            StopCoroutine(actionRoutine);
+            actionRoutine = null;
         }
 
         currentAction = newAction;
@@ -74,19 +74,19 @@ public class BossController : MonoBehaviour
         switch (currentAction)
         {
             case BossAction.Encounter: 
-                StartCoroutine(EncounterRoutine());
+                actionRoutine = StartCoroutine(EncounterRoutine());
                 break;
             case BossAction.Combat: 
-                StartCoroutine(CombatRoutin());
+                actionRoutine = StartCoroutine(CombatRoutine());
                 break;
             case BossAction.Stagger: 
-                StartCoroutine(StaggerRoutin());
+                actionRoutine = StartCoroutine(StaggerRoutine());
                 break;
             case BossAction.PhaseChange: 
-                StartCoroutine(PhaseChangeRoutine());
+                actionRoutine = StartCoroutine(PhaseChangeRoutine());
                 break;
             case BossAction.Dead: 
-                StartCoroutine(DeadRoutine());
+                actionRoutine = StartCoroutine(DeadRoutine());
                 break;
         }
         
@@ -99,11 +99,11 @@ public class BossController : MonoBehaviour
         yield return new WaitForSeconds(encounterDuration);
 
         state.SetInvincible(false);
-        OnEncounterFinisted?.Invoke();
+        OnEncounterFinished?.Invoke();
         ChangeAction(BossAction.Combat);
     }
 
-    private IEnumerator CombatRoutin()
+    private IEnumerator CombatRoutine()
     {
         while (true)
         {
@@ -112,7 +112,7 @@ public class BossController : MonoBehaviour
         }
     }
 
-    private IEnumerator StaggerRoutin()
+    private IEnumerator StaggerRoutine()
     {
         state.SetStaggered(true);
 

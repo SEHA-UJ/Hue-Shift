@@ -57,7 +57,9 @@ public class BossState : MonoBehaviour, IDamageable
 
     void Start()
     {
-        
+        ShowColor();
+        OnHpChanged?.Invoke(currentHp, maxHp);
+        OnSubHpChanged?.Invoke(currentSubHp, maxSubHp);
     }
 
     public void TakeDamage(int amount, ColorType attackColor)
