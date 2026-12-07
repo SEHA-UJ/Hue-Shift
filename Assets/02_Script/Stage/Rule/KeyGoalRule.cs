@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(StageManager))]
@@ -46,7 +45,7 @@ public class KeyGoalRule : MonoBehaviour
         if (!hasKey)
         {
             // "열쇠가 필요합니다" 안내 UI로 바꿀 자리
-            Debug.Log("[StageManager] 열쇠가 필요합니다");
+            Debug.Log("[KeyGoalRule] 열쇠가 필요합니다");
             return;
         }
 

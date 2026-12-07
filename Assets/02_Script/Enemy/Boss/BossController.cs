@@ -97,7 +97,7 @@ public class BossController : MonoBehaviour
 
         yield return GameFlow.Wait(staggerDuration);
 
-        state.SetInvincible(false);
+        state.SetStaggered(false);
         ChangeAction(BossAction.PhaseChange);
     }
 

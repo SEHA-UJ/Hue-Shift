@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Diagnostics;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -44,7 +42,7 @@ public class BossRule : MonoBehaviour
 
         yield return stage.PlayCutscene(introCutscene);
 
-        stage.EndCutScene();
+        stage.EndCutscene();
         boss.StartCombat();
     }
 

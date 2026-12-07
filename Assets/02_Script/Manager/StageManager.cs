@@ -6,7 +6,7 @@ using UnityEngine.Playables;
 public class StageManager : MonoBehaviour
 {
     [Header("씬 진행")]
-    [SerializeField] private SceneCatalog Catalog;
+    [SerializeField] private SceneCatalog catalog;
     
     [Header("씬 오브젝트")]
     [SerializeField] private PlayerState player;
@@ -47,7 +47,7 @@ public class StageManager : MonoBehaviour
         player.OnDied -= HandlePlayerDied;
     }
 
-    public void ChangeState(StageState newState)
+    private void ChangeState(StageState newState)
     {
         if (CurrentState == newState) return;
 
@@ -83,7 +83,7 @@ public class StageManager : MonoBehaviour
         yield return new WaitForSeconds((float)cutscene.duration);
     }
 
-    public void EndCutScene()
+    public void EndCutscene()
     {
         if (CurrentState != StageState.Cutscene) return;
 
@@ -99,7 +99,7 @@ public class StageManager : MonoBehaviour
 
         string nextScene;
 
-        if (Catalog.TryGetNextStage(gameObject.scene.name, out nextScene))
+        if (catalog.TryGetNextStage(gameObject.scene.name, out nextScene))
         {
             RequestLoad(nextScene);
             return;
@@ -116,7 +116,7 @@ public class StageManager : MonoBehaviour
 
     public void GoToLobby()
     {
-        RequestLoad(Catalog.LobbyScene);
+        RequestLoad(catalog.LobbyScene);
     }
 
     private void RequestLoad(string sceneName)
