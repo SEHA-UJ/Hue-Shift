@@ -19,3 +19,8 @@ public enum EnemyAction
     Idle, Chase, Attack, Die
 }
 
+public enum BossAction
+{
+    Standby, Combat, Stagger, PhaseChange, Dead
+}
+
