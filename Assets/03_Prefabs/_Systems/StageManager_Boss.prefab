@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20972c9e349a8a843a290f5547679828, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
-  Catalog: {fileID: 11400000, guid: 660e299ec1988364e9e6f1d440aec2fc, type: 2}
+  catalog: {fileID: 11400000, guid: 660e299ec1988364e9e6f1d440aec2fc, type: 2}
   player: {fileID: 0}
   gameOverDelay: 2
 --- !u!114 &9193018437202413276

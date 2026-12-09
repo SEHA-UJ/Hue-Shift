@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8300686197023166276}
-  - component: {fileID: 6104158590260896505}
-  - component: {fileID: 8492650651938452181}
-  - component: {fileID: 8685389259861075905}
+  - component: {fileID: 3817690010848004345}
+  - component: {fileID: 3107974939472057745}
+  - component: {fileID: 911134523097095091}
   m_Layer: 0
   m_Name: StageManager_Normal
   m_TagString: Untagged
@@ -34,7 +34,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6104158590260896505
+--- !u!114 &3817690010848004345
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -46,10 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20972c9e349a8a843a290f5547679828, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageManager
-  Catalog: {fileID: 11400000, guid: 660e299ec1988364e9e6f1d440aec2fc, type: 2}
+  catalog: {fileID: 11400000, guid: 660e299ec1988364e9e6f1d440aec2fc, type: 2}
   player: {fileID: 0}
   gameOverDelay: 2
---- !u!114 &8492650651938452181
+--- !u!114 &3107974939472057745
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseInput
   pauseAction: {fileID: -5709857357369033159, guid: 052faaac586de48259a63d0c4782560b, type: 3}
---- !u!114 &8685389259861075905
+--- !u!114 &911134523097095091
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

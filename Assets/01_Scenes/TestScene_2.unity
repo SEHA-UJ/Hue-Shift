@@ -1174,6 +1174,18 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1578237952}
+    - target: {fileID: 911134523097095091, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
+      propertyPath: key
+      value: 
+      objectReference: {fileID: 6133512322550356469}
+    - target: {fileID: 911134523097095091, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
+      propertyPath: goal
+      value: 
+      objectReference: {fileID: 1103966495837042547}
+    - target: {fileID: 3817690010848004345, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1578237952}
     - target: {fileID: 4691313113821994350, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1246,7 +1258,7 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
 --- !u!114 &4339803011158030575 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6104158590260896505, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3817690010848004345, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
   m_PrefabInstance: {fileID: 4339803011158030574}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
