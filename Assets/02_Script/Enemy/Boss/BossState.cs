@@ -12,7 +12,6 @@ public class BossState : MonoBehaviour, IDamageable
 
     [Header("페이즈 (위에서부터 순서대로, 끝나면 처음으로)")]
     [SerializeField] private ColorType[] phaseColors = { ColorType.Red, ColorType.Blue, ColorType.Green };
-    [SerializeField] private ColorAura aura;
 
     private int currentHp;
     private int currentSubHp;
@@ -57,7 +56,7 @@ public class BossState : MonoBehaviour, IDamageable
 
     void Start()
     {
-        ShowColor();
+        NotifyColorChanged();
         OnHpChanged?.Invoke(currentHp, maxHp);
         OnSubHpChanged?.Invoke(currentSubHp, maxSubHp);
     }
@@ -110,7 +109,7 @@ public class BossState : MonoBehaviour, IDamageable
         phaseIndex = GetNextPhaseIndex();
         currentSubHp = maxSubHp;
 
-        ShowColor();
+        NotifyColorChanged();
         OnSubHpChanged?.Invoke(CurrentSubHp, MaxSubHp);
     }
 
@@ -120,11 +119,8 @@ public class BossState : MonoBehaviour, IDamageable
         return (phaseIndex + 1) % phaseColors.Length;
     }
 
-    private void ShowColor()
+    private void NotifyColorChanged()
     {
-        if (aura != null)
-            aura.Show(CurrentColor);
-
         OnColorChanged?.Invoke(CurrentColor);
     }
 
