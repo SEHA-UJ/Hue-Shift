@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BossState))]
 public class BossColorVisual : MonoBehaviour
 {
     [Header("참조")]
