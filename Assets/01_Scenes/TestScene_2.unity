@@ -662,7 +662,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8214ee58769cc0c488fd285b4334dd29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  player: {fileID: 0}
+  player: {fileID: 1222766566}
   height: 2
   distance: 6
   fixedPitch: 23
@@ -783,6 +783,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81dc1f63cf11f954abda37b17657adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+--- !u!114 &1222766566 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5350630941056883153, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c54a36621c6e234bb9e3a0400cee302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1230950231
 GameObject:
   m_ObjectHideFlags: 0
