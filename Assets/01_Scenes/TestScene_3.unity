@@ -564,6 +564,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 736243100}
   m_CullTransparentMesh: 1
+--- !u!4 &927333163 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5953161222028985243, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
+  m_PrefabInstance: {fileID: 2075890734}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &945214289
 GameObject:
   m_ObjectHideFlags: 0
@@ -1021,6 +1026,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1446115850334054641, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1222766575}
+    - target: {fileID: 3837127259374186295, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+      propertyPath: modelRoot
+      value: 
+      objectReference: {fileID: 1222766567}
     - target: {fileID: 6599667146092586185, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1092,6 +1105,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c54a36621c6e234bb9e3a0400cee302, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!4 &1222766567 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4939180031496243186, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1222766575 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6601448410835762897, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1230950231
 GameObject:
   m_ObjectHideFlags: 0
@@ -1641,6 +1664,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -5205263254409730479, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
+      propertyPath: modelRoot
+      value: 
+      objectReference: {fileID: 927333163}
     - target: {fileID: 4882453379131402400, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 35.75
@@ -1684,6 +1711,14 @@ PrefabInstance:
     - target: {fileID: 4882453379131896960, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
       propertyPath: m_Name
       value: Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
+      propertyPath: maxHp
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
+      propertyPath: maxSubHp
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
