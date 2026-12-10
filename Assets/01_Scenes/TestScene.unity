@@ -169,7 +169,7 @@ PrefabInstance:
     - target: {fileID: 3817690010848004345, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1578237952}
+      objectReference: {fileID: 1222766565}
     - target: {fileID: 4566024288535746300, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
       propertyPath: m_Name
       value: StageManager_Normal
@@ -177,7 +177,7 @@ PrefabInstance:
     - target: {fileID: 6104158590260896505, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1578237952}
+      objectReference: {fileID: 0}
     - target: {fileID: 8300686197023166276, guid: feeb9a03e0aa2e34ba4b7c6c87df498e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -853,7 +853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8214ee58769cc0c488fd285b4334dd29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  player: {fileID: 1578237953}
+  player: {fileID: 1222766566}
   height: 2
   distance: 6
   fixedPitch: 23
@@ -914,6 +914,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1446115850334054641, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1222766568}
+    - target: {fileID: 3837127259374186295, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+      propertyPath: modelRoot
+      value: 
+      objectReference: {fileID: 1222766567}
     - target: {fileID: 6599667146092586185, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
       propertyPath: m_Name
       value: Player
@@ -963,6 +971,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+--- !u!114 &1222766565 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 69778733940301799, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81dc1f63cf11f954abda37b17657adfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+--- !u!114 &1222766566 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5350630941056883153, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c54a36621c6e234bb9e3a0400cee302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+--- !u!4 &1222766567 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4939180031496243186, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1222766568 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6601448410835762897, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+  m_PrefabInstance: {fileID: 1222766564}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1230950231
 GameObject:
   m_ObjectHideFlags: 0
@@ -1178,28 +1218,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3592ae0212fb504c992155d9df0fc80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalPoint
---- !u!114 &1578237952 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8270528735416949946, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
-  m_PrefabInstance: {fileID: 1222766564}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81dc1f63cf11f954abda37b17657adfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerState
---- !u!114 &1578237953 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7821365393725036412, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
-  m_PrefabInstance: {fileID: 1222766564}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c54a36621c6e234bb9e3a0400cee302, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1001 &1646196951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1418,7 +1436,7 @@ PrefabInstance:
     - target: {fileID: 7158671356821314926, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: state
       value: 
-      objectReference: {fileID: 1578237952}
+      objectReference: {fileID: 1222766565}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

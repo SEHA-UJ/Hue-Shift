@@ -36,6 +36,7 @@
 | 플레이어 모델·애니메이션 | Battle Wizard Poly Art | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/battle-wizard-poly-art-128097 |
 | 일반몹 - 데몬 (빨강) | [FreeTrail] Fantasy Monster 37 Game Ready Creatures | PixeliusVita | https://assetstore.unity.com/packages/3d/characters/creatures/freetrail-fantasy-monster-37-game-ready-creatures-pixeliusvita-382234 |
 | 일반몹 - 해골 (파랑) | Mini Simple Characters | Skeleton | Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
+| 보스 모델·애니메이션 | Fire Demon | https://assetstore.unity.com/packages/3d/characters/creatures/fire-demon-43668 |
 
 ### 설치 방법
 1. 프로젝트를 Unity로 엽니다. (이 시점에는 모델이 비어 보이는 것이 정상입니다)
@@ -63,6 +64,17 @@
 | 대상 | 설정 | 이유 |
 |---|---|---|
 | 데몬·해골 머티리얼 | Emission **체크**, 색 검정 | 피격 시 흰색 번쩍임 (HitFlash) |
+
+**보스**
+
+| 대상 | 설정 | 이유 |
+|---|---|---|
+| Idle 클립 | Animation > Loop Time **해제** | 대기 반복 |
+| TakeDamage 클립 | Animation > Loop Time / Loop Pose **둘 다 체크** | 무력화 중 느린 휘청임 반복 |
+| CastSpell, Die 클립 | Animation > Loop Time **해제** | 페이즈 전환 / 사망 1회 재생 |
+
+### 보스 페이즈 색 텍스처 (저장소에 없음)
+보스는 페이즈마다 몸 머티리얼을 Assets/04_Materials/Boss/의 빨강·파랑·초록 머티리얼로 교체합니다. 파랑·초록 텍스처는 에셋 원본 텍스처의 색을 바꾼 변형본이라 재배포할 수 없어 저장소에 포함하지 않았습니다. 텍스처가 없으면 파랑·초록 페이즈에서 보스 머티리얼의 텍스처가 비어 보입니다. 
 
 ### Mixamo 애니메이션
 일부 애니메이션은 [Mixamo](https://www.mixamo.com)에서 받았습니다. (Adobe 계정 필요, 무료)
