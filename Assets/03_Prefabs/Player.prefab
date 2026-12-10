@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fbaf7080e519504c9baf685c1cb949d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloatingOrb
-  target: {fileID: 0}
+  target: {fileID: 6601448410835762897}
   offset: {x: -0.7, y: 1.6, z: -0.3}
   followSmoothTime: 0.12
   bobHeight: 0.15
@@ -496,13 +496,13 @@ PrefabInstance:
     - {fileID: 189145393805577392, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4463868907105534, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
-      insertIndex: 0
+      insertIndex: -1
       addedObject: {fileID: 2466562959304601903}
     - targetCorrespondingSourceObject: {fileID: 4463868907105534, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
-      insertIndex: 1
+      insertIndex: -1
       addedObject: {fileID: 4928449294153670236}
     - targetCorrespondingSourceObject: {fileID: 4463868907105534, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
-      insertIndex: 2
+      insertIndex: -1
       addedObject: {fileID: 5780252183563460568}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1248815240492774, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
@@ -536,6 +536,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3837127259374186295}
   m_SourcePrefab: {fileID: 100100000, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
+--- !u!4 &4939180031496243186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2241010951022171613, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
+  m_PrefabInstance: {fileID: 6598571183915307567}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6599667146092586185 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1248815240492774, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
@@ -738,7 +743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1cb85fc2a8fdc5438ea7447a4f0ec72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHitFlash
-  modelRoot: {fileID: 2241010951022171613, guid: ccd8c3b89aa02e943a08ab9238a8a70c, type: 3}
+  modelRoot: {fileID: 4939180031496243186}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashIntensity: 2
   flashDuration: 0.1
