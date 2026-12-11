@@ -35,6 +35,8 @@ public class StageManager : MonoBehaviour
     {
         if (GameManager.Instance != null)
             GameManager.Instance.SetPhase(GamePhase.Stage);
+
+        CursorController.Hide();
     }
 
     void OnEnable()
