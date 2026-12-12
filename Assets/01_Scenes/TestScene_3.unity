@@ -580,8 +580,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 10
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -651,6 +651,81 @@ MonoBehaviour:
     CameraRadius: 0.25
     DampingIntoCollision: 0
     DampingFromCollision: 0
+--- !u!1 &617097536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 617097538}
+  - component: {fileID: 617097537}
+  m_Layer: 0
+  m_Name: CM_Boss_Death
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &617097537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617097536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 5
+    NearClipPlane: 0.3
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &617097538
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617097536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1201685, y: 0.5008895, z: -0.05095519, w: 0.8556125}
+  m_LocalPosition: {x: 6.64, y: 9.33, z: -12.88}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 14.873, y: 60.948, z: 1.968}
 --- !u!4 &757469113 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4044471950113401248, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
@@ -1157,8 +1232,12 @@ PlayableDirector:
   m_SceneBindings:
   - key: {fileID: 4831632229572812109, guid: dff0f62afd2718a46acfab693e6104ba, type: 2}
     value: {fileID: 1828077380}
+  - key: {fileID: 6826677137266892001, guid: dff0f62afd2718a46acfab693e6104ba, type: 2}
+    value: {fileID: 1052929189}
   m_ExposedReferences:
-    m_References: []
+    m_References:
+    - 5a296e669d6bb1d4889f430c0f72a440: {fileID: 1589108871}
+    - d04e2fabd0caa654cb6403698164dcec: {fileID: 1589108871}
 --- !u!1 &1038488098
 GameObject:
   m_ObjectHideFlags: 0
@@ -1844,14 +1923,90 @@ PlayableDirector:
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 8f5cdb2c828c2184db9aee3c543c83e4, type: 2}
   m_InitialState: 0
-  m_WrapMode: 2
+  m_WrapMode: 0
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: -5483479608134359147, guid: 8f5cdb2c828c2184db9aee3c543c83e4, type: 2}
-    value: {fileID: 0}
+  - key: {fileID: -3744581467171596143, guid: 8f5cdb2c828c2184db9aee3c543c83e4, type: 2}
+    value: {fileID: 1052929189}
   m_ExposedReferences:
-    m_References: []
+    m_References:
+    - 444c060c68bb0f542b3774b0a1950d9a: {fileID: 617097537}
+--- !u!1 &1589108870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1589108872}
+  - component: {fileID: 1589108871}
+  m_Layer: 0
+  m_Name: CM_Boss_Intro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1589108871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589108870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 45
+    OrthographicSize: 5
+    NearClipPlane: 0.3
+    FarClipPlane: 1000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &1589108872
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1589108870}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09539258, y: 0.83694845, z: -0.15465547, w: 0.51623565}
+  m_LocalPosition: {x: 11.19, y: 9.19, z: 7.47}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 20.939, y: 116.667, z: 0}
 --- !u!1 &1657230970
 GameObject:
   m_ObjectHideFlags: 0
@@ -2666,6 +2821,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 1052929186}
   - {fileID: 612468468}
+  - {fileID: 1589108872}
+  - {fileID: 617097538}
   - {fileID: 1038488100}
   - {fileID: 1957635679}
   - {fileID: 539190817}
