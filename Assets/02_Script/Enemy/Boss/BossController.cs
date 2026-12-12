@@ -88,7 +88,7 @@ public class BossController : MonoBehaviour
                 actionRoutine = StartCoroutine(PhaseChangeRoutine());
                 break;
             case BossAction.Dead: 
-                skillRunner.Interrupt();
+                skillRunner.ClearAll();
                 break;
         }
         

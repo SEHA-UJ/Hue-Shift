@@ -147,7 +147,7 @@ MonoBehaviour:
   label: TestA
   markerCount: 3
   duration: 2
-  useSummonArea: 0
+  useSummonArea: 1
   removeOnInterrupt: 0
 --- !u!1 &8725930905170644948
 GameObject:
