@@ -1,5 +1,54 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &600290273870560115
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2443512998270154957}
+  - component: {fileID: 7894877377849699625}
+  m_Layer: 0
+  m_Name: TestB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2443512998270154957
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600290273870560115}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4181696043600128634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7894877377849699625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600290273870560115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d314ccfc1bc9f4ea509edad91383b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugSkill
+  label: TestB
+  markerCount: 3
+  duration: 2
+  useSummonArea: 0
+  removeOnInterrupt: 1
 --- !u!1 &5587718508099613843
 GameObject:
   m_ObjectHideFlags: 0
@@ -51,6 +100,88 @@ MonoBehaviour:
     red: {fileID: 3313255638767428405}
     blue: {fileID: 6273941004726405592}
     green: {fileID: 4327705857305440779}
+--- !u!1 &5916107680461611920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4171709547748688391}
+  - component: {fileID: 2681831872235234514}
+  m_Layer: 0
+  m_Name: TestA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4171709547748688391
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5916107680461611920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4181696043600128634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2681831872235234514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5916107680461611920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72d314ccfc1bc9f4ea509edad91383b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugSkill
+  label: TestA
+  markerCount: 3
+  duration: 2
+  useSummonArea: 0
+  removeOnInterrupt: 0
+--- !u!1 &8725930905170644948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4181696043600128634}
+  m_Layer: 0
+  m_Name: Skills
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4181696043600128634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8725930905170644948}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4171709547748688391}
+  - {fileID: 2443512998270154957}
+  m_Father: {fileID: 4882453379131402400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1587461245572386338
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -374,6 +505,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 400148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8186306253341075838}
+    - targetCorrespondingSourceObject: {fileID: 400148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4181696043600128634}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
@@ -390,6 +524,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6295256200207274358}
+    - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 195964964833624828}
     - targetCorrespondingSourceObject: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6513114435741019002}
@@ -497,6 +634,22 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashIntensity: 4
   flashDuration: 0.1
+--- !u!114 &195964964833624828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4882453379131896960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6a0df9d174d6db429c2b7e5939e3a92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossSkillRunner
+  pattern:
+  - {fileID: 2681831872235234514}
+  - {fileID: 7894877377849699625}
+  skillInterval: 1.5
 --- !u!1 &9051786180997201209 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
@@ -537,4 +690,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAnimation
   controller: {fileID: 7168245497698934072}
+  skillRunner: {fileID: 195964964833624828}
   crossFadeTime: 0.2

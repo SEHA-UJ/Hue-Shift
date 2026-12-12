@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(BossState))]
+[RequireComponent(typeof(BossSkillRunner))]
 public class BossController : MonoBehaviour
 {
     [Header("연출 및 전투 대기 시간")]
@@ -10,6 +11,8 @@ public class BossController : MonoBehaviour
     [SerializeField] private float phaseChangeDuration  = 3f;
 
     private BossState state;
+    private BossSkillRunner skillRunner;
+
     private BossAction currentAction = BossAction.Standby;
     private Coroutine actionRoutine;
 
@@ -20,6 +23,7 @@ public class BossController : MonoBehaviour
     void Awake()
     {
         state = GetComponent<BossState>();
+        skillRunner = GetComponent<BossSkillRunner>();
     }
 
     void OnEnable()
@@ -42,6 +46,11 @@ public class BossController : MonoBehaviour
         ChangeAction(BossAction.Combat);
     }
 
+    public void SetArena(BossArena arena)
+    {
+        skillRunner.SetArena(arena);
+    }
+
     private void HandleSubHpDepleted()
     {
         if (currentAction != BossAction.Combat) return;
@@ -53,6 +62,9 @@ public class BossController : MonoBehaviour
     private void ChangeAction(BossAction newAction)
     {
         if (currentAction == BossAction.Dead) return;
+
+        if (currentAction == BossAction.Combat)
+            skillRunner.Interrupt();
 
         if (actionRoutine != null)
         {
@@ -76,7 +88,7 @@ public class BossController : MonoBehaviour
                 actionRoutine = StartCoroutine(PhaseChangeRoutine());
                 break;
             case BossAction.Dead: 
-                // 스킬이 만든 오브젝트 정리
+                skillRunner.Interrupt();
                 break;
         }
         
@@ -86,8 +98,7 @@ public class BossController : MonoBehaviour
     {
         while (true)
         {
-            // 스킬 패턴
-            yield return GameFlow.Wait(2f);
+            yield return skillRunner.RunPattern();
         }
     }
 
