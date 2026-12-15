@@ -21,6 +21,6 @@ MonoBehaviour:
   maxAlive: 4
   navMeshSnapDistance: 2
   mobPrefabs:
-    red: {fileID: 2487328361546060333, guid: 3c1395cd71e42bf4183ea8f5711b4b41, type: 3}
-    blue: {fileID: 7461141574617057605, guid: df7183441cf22eb4e84fbc15c2e23a05, type: 3}
-    green: {fileID: 7461141574617057605, guid: 6d475388ab4a9dd409d9a19d48498b73, type: 3}
+    red: {fileID: 6623483758690978612, guid: ab1dbe82ad04ab34bac6d7db6cfe2115, type: 3}
+    blue: {fileID: 3653661616747311019, guid: fd5d02ee77dd3e341a779b9618f10850, type: 3}
+    green: {fileID: 1824670562774166986, guid: 1b01db8e8eeac4148a9e5a6d5e803b67, type: 3}
