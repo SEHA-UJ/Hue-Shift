@@ -8,12 +8,38 @@ public abstract class BossSkill : MonoBehaviour
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
+    protected ColorType CastColor { get; private set; }
+    protected abstract BossSkillData Data { get; }
+
     public void SetUp(BossSkillContext _context)
     {
         context = _context;
     }
 
-    public abstract IEnumerator Execute();
+    public IEnumerator Execute()
+    {
+        if (Data == null)
+        {
+            Debug.LogError($"{name}: 스킬 데이터 에셋이 비어 있습니다.", this);
+            yield break;
+        }
+
+        CastColor = ColorRule.PickOtherColor(context.State.CurrentColor);
+
+        // 선딜레이
+        PlayAnimationIfSet(Data.WindupAnim);
+        yield return GameFlow.Wait(Data.WindupTime);
+
+        //발동
+        yield return Perform();
+
+        // 후딜레이
+        PlayAnimationIfSet(Data.RecoveryAnim);
+        yield return GameFlow.Wait(Data.RecoveryTime);
+    }
+
+    // 실제 공격 (투사체 발사, 소환, 장판 생성 등)
+    protected abstract IEnumerator Perform();
 
     public void Interrupt()
     {
@@ -23,14 +49,12 @@ public abstract class BossSkill : MonoBehaviour
         OnInterrupted();
     }
 
-     // 기본: 아무것도 안 지움 (투사체·소환몹 유지)
     protected virtual void OnInterrupted() {}
 
     public void ClearSpawned()
     {
         for (int i = 0; i < spawnedObjects.Count; i++)
         {
-            // 맞고 터진 투사체, 죽은 소환몹은 이미 null
             if (spawnedObjects[i] != null)
                 Destroy(spawnedObjects[i]);
         }
@@ -44,15 +68,17 @@ public abstract class BossSkill : MonoBehaviour
         spawnedObjects.Add(spawned);
     }
 
-    protected ColorType PickAttackColor()
-    {
-        return ColorRule.PickOtherColor(context.State.CurrentColor);
-    }
-
     // 스킬 애니 요청 → Runner 알림 -> BossAnimation이 재생
     protected void PlayAnimation(string stateName)
     {
         context.Runner.RequestAnimation(stateName);
+    }
+
+    private void PlayAnimationIfSet(string stateName)
+    {
+        if (string.IsNullOrEmpty(stateName)) return;
+
+        PlayAnimation(stateName);
     }
 
     private void RemoveDestroyed()
