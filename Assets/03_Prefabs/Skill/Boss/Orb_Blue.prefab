@@ -67,25 +67,5 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6958612893423770359, guid: 44d5f7f59e0a8f2419e46fcb795585e2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -4234840975881806263}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 44d5f7f59e0a8f2419e46fcb795585e2, type: 3}
---- !u!1 &1695519003986336073 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6958612893423770359, guid: 44d5f7f59e0a8f2419e46fcb795585e2, type: 3}
-  m_PrefabInstance: {fileID: 8581120923694629822}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &-4234840975881806263
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1695519003986336073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 868696b43f02c1e49a27b961fe1137c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile

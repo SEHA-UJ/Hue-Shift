@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d325f06378470b6468dc7f94eebc494c, type: 3}
   m_Name: OrbSkill_Data
   m_EditorClassIdentifier: Assembly-CSharp::OrbSkillData
-  windupAnim: 
-  recoveryAnim: 
+  windupAnim: Skill_Orb_Start
+  recoveryAnim: Skill_Orb_End
   windupTime: 0.8
-  recoveryTime: 0.6
-  orbCount: 3
+  recoveryTime: 0.8
+  orbCount: 4
   fireInterval: 0.4
   target: 1
   orbStats:
     damage: 1
-    speed: 10
+    speed: 15
     maxDistance: 40
   orbPrefabs:
-    red: {fileID: -8572788028709799107, guid: 1249564c21cbeb34d851be0e7469793c, type: 3}
-    blue: {fileID: -4234840975881806263, guid: cb3e5b20397b0d3479c98cf1a3f32ec4, type: 3}
-    green: {fileID: 6072385517999991198, guid: 6991e0a1302445c4caab3b91674606de, type: 3}
+    red: {fileID: 0}
+    blue: {fileID: 0}
+    green: {fileID: 0}
