@@ -68,6 +68,15 @@ public abstract class BossSkill : MonoBehaviour
         spawnedObjects.Add(spawned);
     }
 
+    protected int AliveSpawnedCount
+    {
+        get 
+        { 
+            RemoveDestroyed();
+            return spawnedObjects.Count;
+        }
+    }
+
     // 스킬 애니 요청 → Runner 알림 -> BossAnimation이 재생
     protected void PlayAnimation(string stateName)
     {
