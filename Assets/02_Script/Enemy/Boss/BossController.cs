@@ -73,25 +73,32 @@ public class BossController : MonoBehaviour
         }
 
         currentAction = newAction;
-        Debug.Log($"[Boss] 행동 변경: {newAction}", this);
         OnActionChanged?.Invoke(newAction);
+
+        IEnumerator routine = null;
 
         switch (currentAction)
         {
-            case BossAction.Combat: 
-                actionRoutine = StartCoroutine(CombatRoutine());
+            case BossAction.Combat:
+                routine = CombatRoutine();
                 break;
-            case BossAction.Stagger: 
-                actionRoutine = StartCoroutine(StaggerRoutine());
+            case BossAction.Stagger:
+                routine = StaggerRoutine();
                 break;
-            case BossAction.PhaseChange: 
-                actionRoutine = StartCoroutine(PhaseChangeRoutine());
+            case BossAction.PhaseChange:
+                routine = PhaseChangeRoutine();
                 break;
-            case BossAction.Dead: 
+            case BossAction.Dead:
                 skillRunner.ClearAll();
                 break;
         }
-        
+
+        if (routine == null) return;
+
+        Coroutine started = StartCoroutine(routine);
+
+        if (currentAction == newAction)
+            actionRoutine = started;
     }
 
     private IEnumerator CombatRoutine()

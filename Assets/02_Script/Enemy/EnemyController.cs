@@ -72,21 +72,28 @@ public class EnemyController : MonoBehaviour
         currentAction = newAction;
         OnActionChanged?.Invoke(newAction);
 
+        IEnumerator routine = null;
+
         switch (currentAction)
         {
             case EnemyAction.Idle:
-                actionRoutine = StartCoroutine(IdleRoutine());
+                routine = IdleRoutine();
                 break;
             case EnemyAction.Chase:
-                actionRoutine = StartCoroutine(ChaseRoutine());
+                routine = ChaseRoutine();
                 break;
             case EnemyAction.Attack:
-                actionRoutine = StartCoroutine(AttackRoutine());
+                routine = AttackRoutine();
                 break;
             case EnemyAction.Die:
-                actionRoutine = StartCoroutine(DieRoutine());
+                routine = DieRoutine();
                 break;
         }
+
+        Coroutine started = StartCoroutine(routine);
+
+        if (currentAction == newAction)
+            actionRoutine = started;
     }
 
     private IEnumerator IdleRoutine()
