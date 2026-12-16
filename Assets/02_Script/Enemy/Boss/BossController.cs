@@ -63,8 +63,10 @@ public class BossController : MonoBehaviour
     {
         if (currentAction == BossAction.Dead) return;
 
-        if (currentAction == BossAction.Combat)
-            skillRunner.Interrupt();
+        if (newAction == BossAction.Stagger)
+            skillRunner.HandleStagger();
+        else if (newAction == BossAction.Dead)
+            skillRunner.HandleDeath();
 
         if (actionRoutine != null)
         {
@@ -89,7 +91,6 @@ public class BossController : MonoBehaviour
                 routine = PhaseChangeRoutine();
                 break;
             case BossAction.Dead:
-                skillRunner.ClearAll();
                 break;
         }
 

@@ -12,9 +12,13 @@ public class OrbSkillData : BossSkillData
     [SerializeField] private ProjectileStats orbStats;
     [SerializeField] private ColorSet<Projectile> orbPrefabs;
 
+    [Header("스킬 예고 VFX")]
+    [SerializeField] private ColorSet<GameObject> castPrefabs;
+
     public int OrbCount { get { return orbCount; } }
     public float FireInterval { get { return fireInterval; } }
     public float Target { get { return target; } }
     public ProjectileStats OrbStats { get { return orbStats; } }
     public ColorSet<Projectile> OrbPrefabs { get { return orbPrefabs; } }
+    public ColorSet<GameObject> CastPrefabs { get { return castPrefabs; } }
 }

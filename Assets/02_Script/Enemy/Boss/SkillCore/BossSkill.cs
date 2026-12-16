@@ -7,8 +7,10 @@ public abstract class BossSkill : MonoBehaviour
     protected BossSkillContext context;
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
+    private List<GameObject> castVfxObjects = new List<GameObject>();
 
     protected ColorType CastColor { get; private set; }
+
     protected abstract BossSkillData Data { get; }
 
     public void SetUp(BossSkillContext _context)
@@ -27,76 +29,86 @@ public abstract class BossSkill : MonoBehaviour
         CastColor = ColorRule.PickOtherColor(context.State.CurrentColor);
 
         // 선딜레이
-        PlayAnimationIfSet(Data.WindupAnim);
+        PlayAnimation(Data.WindupAnim);
+        OnCastStart();
         yield return GameFlow.Wait(Data.WindupTime);
 
         //발동
+        PlayAnimation(Data.PerformAnim);
         yield return Perform();
+        DestroyAll(castVfxObjects);
 
         // 후딜레이
-        PlayAnimationIfSet(Data.RecoveryAnim);
+        PlayAnimation(Data.RecoveryAnim);
         yield return GameFlow.Wait(Data.RecoveryTime);
     }
+
+    // 선딜레이 (스킬 예고 표시)
+    protected virtual void OnCastStart(){}
 
     // 실제 공격 (투사체 발사, 소환, 장판 생성 등)
     protected abstract IEnumerator Perform();
 
-    public void Interrupt()
+    public void HandleStagger()
     {
-        // Execute 흐름은 Controller가 코루틴째 멈춤
-        // 스킬이 따로 StartCoroutine 한 게 있으면 그것까지 멈춤
         StopAllCoroutines();
-        OnInterrupted();
+        DestroyAll(castVfxObjects);
+
+        if (Data == null || !Data.KeepSpawnedOnStagger)
+            DestroyAll(spawnedObjects);
     }
 
-    protected virtual void OnInterrupted() {}
-
-    public void ClearSpawned()
+    public void HandleDeath()
     {
-        for (int i = 0; i < spawnedObjects.Count; i++)
-        {
-            if (spawnedObjects[i] != null)
-                Destroy(spawnedObjects[i]);
-        }
-
-        spawnedObjects.Clear();
+        StopAllCoroutines();
+        DestroyAll(castVfxObjects);
+        DestroyAll(spawnedObjects);
     }
 
+    // 공격 생성물 등록 → 무력화·사망 정리 대상
     protected void Register(GameObject spawned)
     {
-        RemoveDestroyed();
         spawnedObjects.Add(spawned);
     }
 
+    // 예고 표시 등록 → 발동 종료 및 무력화·사망 때 제거
+    protected void RegisterCast(GameObject cast)
+    {
+        castVfxObjects.Add(cast);
+    }
+
+    // 아직 남아 있는 생성물 수
     protected int AliveSpawnedCount
     {
-        get 
-        { 
-            RemoveDestroyed();
-            return spawnedObjects.Count;
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < spawnedObjects.Count; i++)
+            {
+                if (spawnedObjects[i] != null)
+                    count++;
+            }
+
+            return count;
         }
     }
 
-    // 스킬 애니 요청 → Runner 알림 -> BossAnimation이 재생
+    // 스킬 애니 요청
     protected void PlayAnimation(string stateName)
-    {
-        context.Runner.RequestAnimation(stateName);
-    }
-
-    private void PlayAnimationIfSet(string stateName)
     {
         if (string.IsNullOrEmpty(stateName)) return;
 
-        PlayAnimation(stateName);
+        context.Runner.RequestAnimation(stateName);
     }
 
-    private void RemoveDestroyed()
+    private void DestroyAll(List<GameObject> objects)
     {
-        // 뒤에서부터 지워야 인덱스가 안 밀림
-        for (int i = spawnedObjects.Count - 1; i >= 0; i--)
+        for (int i = 0; i < objects.Count; i++)
         {
-            if (spawnedObjects[i] == null)
-                spawnedObjects.RemoveAt(i);
+            if (objects[i] != null)
+                Destroy(objects[i]);
         }
+
+        objects.Clear();
     }
 }

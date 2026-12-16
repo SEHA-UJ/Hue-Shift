@@ -12,7 +12,6 @@ public class BossSkillRunner : MonoBehaviour
     [SerializeField] private float skillInterval = 1.5f;
 
     private BossSkillContext context;
-    private BossSkill currentSkill;
     private int nextIndex;
 
     public event Action<string> OnAnimationRequested;
@@ -45,33 +44,28 @@ public class BossSkillRunner : MonoBehaviour
 
         while (true)
         {
-            currentSkill = pattern[nextIndex];
+            BossSkill skill = pattern[nextIndex];
             nextIndex = (nextIndex + 1) % pattern.Length;
 
-            yield return currentSkill.Execute();
+            yield return skill.Execute();
 
-            currentSkill = null;
             RequestAnimation(BossAction.Combat.ToString());
 
             yield return GameFlow.Wait(skillInterval);
         }
     }
 
-    // 무력화: 진행 중인 스킬만 중단
-    public void Interrupt()
+    // 무력화
+    public void HandleStagger()
     {
-        if (currentSkill == null) return;
-
-        currentSkill.Interrupt();
-        currentSkill = null;
+        for (int i = 0; i < pattern.Length; i++)
+            pattern[i].HandleStagger();
     }
 
-    // 사망: 진행 중단 + 모든 스킬이 만든 것 제거 (지난 스킬이 남긴 소환몹 포함)
-    public void ClearAll()
+    // 사망
+    public void HandleDeath()
     {
-        Interrupt();
-
         for (int i = 0; i < pattern.Length; i++)
-            pattern[i].ClearSpawned();
+            pattern[i].HandleDeath();
     }
 }

@@ -11,6 +11,16 @@ public class OrbSkill : BossSkill
 
     protected override BossSkillData Data { get { return data; } }
 
+    protected override void OnCastStart()
+    {
+        GameObject prefab = data.CastPrefabs.Get(CastColor);
+
+        if (prefab == null) return;
+
+        GameObject castPrefab = Instantiate(prefab, firePoint.position, firePoint.rotation);
+        RegisterCast(castPrefab);
+    }
+
     protected override IEnumerator Perform()
     {
         for (int i = 0; i < data.OrbCount; i++)

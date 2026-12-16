@@ -76,6 +76,7 @@ Transform:
   m_Children:
   - {fileID: 2497243252459850242}
   - {fileID: 3457693271945410376}
+  - {fileID: 1954293429098012396}
   m_Father: {fileID: 4882453379131402400}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5587718508099613843
@@ -175,6 +176,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OrbSkill
   data: {fileID: 11400000, guid: 6b83f8a231bd314419ab38d48ee73085, type: 2}
   firePoint: {fileID: 3394187555216615163}
+--- !u!1 &8405018003087086821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1954293429098012396}
+  - component: {fileID: 8630727179568249709}
+  m_Layer: 0
+  m_Name: FallingOrbSkill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1954293429098012396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8405018003087086821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8379458918474882771}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8630727179568249709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8405018003087086821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3167f2ca710d9a4eb960d876d299de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkill
+  data: {fileID: 11400000, guid: 8584c012eedfe08448e71a600173e0ce, type: 2}
 --- !u!1 &9031182590845016576
 GameObject:
   m_ObjectHideFlags: 0
@@ -676,6 +722,7 @@ MonoBehaviour:
   pattern:
   - {fileID: 7604370491946066420}
   - {fileID: 9132366263367411577}
+  - {fileID: 8630727179568249709}
   skillInterval: 1.5
 --- !u!4 &6105168947067202171 stripped
 Transform:

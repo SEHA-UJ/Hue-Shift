@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fa70eb6ee0874e4e9fe6d690eddf1e4, type: 3}
+  m_Name: FallingOrbSkill_Data
+  m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkillData
+  windupAnim: 
+  performAnim: 
+  recoveryAnim: 
+  windupTime: 0.5
+  recoveryTime: 0.5
+  keepSpawnedOnStagger: 0
+  impactDelay: 0.2
+  orbCount: 5
+  includePlayerPosition: 1
+  dropHeight: 12
+  fallTime: 2
+  radius: 1.5
+  damage: 1
+  warningPrefabs:
+    red: {fileID: 9205820654853976175, guid: 490562988a48a8846b0d75a6c2c40c35, type: 3}
+    blue: {fileID: 8424927666119059269, guid: 832d03782f5572744afca616a1bffc81, type: 3}
+    green: {fileID: 8424927666119059269, guid: 780bbde62b93d9244be562106a238f88, type: 3}
+  orbPrefabs:
+    red: {fileID: 4135521592280660808, guid: 7caa9274256d03941840afca6b188f3f, type: 3}
+    blue: {fileID: 9073757668754866488, guid: 8582ddba462eef3479916b2cd1b7e4ab, type: 3}
+    green: {fileID: 9069212973742935964, guid: 75684cf816b7b5149aa593515f9f8b5f, type: 3}

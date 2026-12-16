@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: SummonSkill_Data
   m_EditorClassIdentifier: Assembly-CSharp::SummonSkillData
   windupAnim: Skill_Summon
+  performAnim: 
   recoveryAnim: 
   windupTime: 0.5
   recoveryTime: 0.5
+  keepSpawnedOnStagger: 1
   summonCount: 2
   spawnInterval: 0.1
   maxAlive: 4
