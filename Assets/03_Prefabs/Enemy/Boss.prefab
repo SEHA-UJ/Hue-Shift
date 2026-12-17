@@ -1,5 +1,93 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4249830469685918103
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8379458918474882771}
+  - component: {fileID: 4599983590835640349}
+  - component: {fileID: 6404732447328236232}
+  - component: {fileID: 9077430515989944241}
+  - component: {fileID: 846897202249827485}
+  m_Layer: 0
+  m_Name: Skills
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8379458918474882771
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4882453379131402400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4599983590835640349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0ff07f27ee5604298f0c4db1c78326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbSkill
+  data: {fileID: 11400000, guid: 6b83f8a231bd314419ab38d48ee73085, type: 2}
+  firePoint: {fileID: 3394187555216615163}
+--- !u!114 &6404732447328236232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df39e1c3ae31ae84494e6cd1d74ad377, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SummonSkill
+  data: {fileID: 11400000, guid: e0015d8cd6b75604db38ccdf6a673216, type: 2}
+--- !u!114 &9077430515989944241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3167f2ca710d9a4eb960d876d299de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkill
+  data: {fileID: 11400000, guid: 8584c012eedfe08448e71a600173e0ce, type: 2}
+--- !u!114 &846897202249827485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 717389913c5998248b9bf7d018b69f43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoTZoneSkill
+  data: {fileID: 11400000, guid: 70e82af276f5174499ff9eba3466ab9c, type: 2}
 --- !u!1 &5587718508099613843
 GameObject:
   m_ObjectHideFlags: 0
@@ -51,6 +139,37 @@ MonoBehaviour:
     red: {fileID: 3313255638767428405}
     blue: {fileID: 6273941004726405592}
     green: {fileID: 4327705857305440779}
+--- !u!1 &9031182590845016576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3394187555216615163}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3394187555216615163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9031182590845016576}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.50000006, y: 0.50000006, z: 0.49999997, w: 0.49999997}
+  m_LocalPosition: {x: -0.104628325, y: 0.49149293, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6105168947067202171}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1587461245572386338
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -352,6 +471,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1118817979732992294, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189967981120828446, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3239232871765343934, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829467039426592312, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7090519786321310159, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -374,6 +513,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 400148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8186306253341075838}
+    - targetCorrespondingSourceObject: {fileID: 400148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8379458918474882771}
+    - targetCorrespondingSourceObject: {fileID: 1691136523671558607, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3394187555216615163}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
@@ -390,6 +535,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6295256200207274358}
+    - targetCorrespondingSourceObject: {fileID: 100148, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 195964964833624828}
     - targetCorrespondingSourceObject: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6513114435741019002}
@@ -497,6 +645,24 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashIntensity: 4
   flashDuration: 0.1
+--- !u!114 &195964964833624828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4882453379131896960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6a0df9d174d6db429c2b7e5939e3a92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossSkillRunner
+  pattern: {fileID: 11400000, guid: 65e36fbc6267d594ba348297b9888c31, type: 2}
+--- !u!4 &6105168947067202171 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1691136523671558607, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+  m_PrefabInstance: {fileID: 4882453379131798452}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &9051786180997201209 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
@@ -537,4 +703,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAnimation
   controller: {fileID: 7168245497698934072}
+  skillRunner: {fileID: 195964964833624828}
   crossFadeTime: 0.2

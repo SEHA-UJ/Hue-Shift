@@ -5,9 +5,12 @@ using UnityEngine.Playables;
 [RequireComponent(typeof(StageManager))]
 public class BossRule : MonoBehaviour
 {
-    [Header("씬 오브젝트")]
+    [Header("보스 오브젝트")]
     [SerializeField] private BossController boss;
     [SerializeField] private BossState bossState;
+
+    [Header("아레나")]
+    [SerializeField] private BossArena arena;
 
     [Header("컷신")]
     [SerializeField] private PlayableDirector introCutscene;
@@ -32,6 +35,7 @@ public class BossRule : MonoBehaviour
 
     void Start()
     {
+        boss.SetArena(arena);
         StartCoroutine(IntroRoutine());
     }
 

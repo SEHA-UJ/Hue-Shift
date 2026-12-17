@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d325f06378470b6468dc7f94eebc494c, type: 3}
+  m_Name: OrbSkill_Data
+  m_EditorClassIdentifier: Assembly-CSharp::OrbSkillData
+  windupAnim: Skill_Orb_Start
+  performAnim: 
+  recoveryAnim: Skill_Orb_End
+  windupTime: 1.3
+  recoveryTime: 0.8
+  keepSpawnedOnStagger: 0
+  orbCount: 3
+  fireInterval: 0.4
+  target: 1
+  orbStats:
+    damage: 1
+    speed: 15
+    maxDistance: 40
+  orbPrefabs:
+    red: {fileID: 955771717006783457, guid: 1249564c21cbeb34d851be0e7469793c, type: 3}
+    blue: {fileID: 955771717006783457, guid: cb3e5b20397b0d3479c98cf1a3f32ec4, type: 3}
+    green: {fileID: 955771717006783457, guid: 6991e0a1302445c4caab3b91674606de, type: 3}
+  castPrefabs:
+    red: {fileID: 0}
+    blue: {fileID: 0}
+    green: {fileID: 0}

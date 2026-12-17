@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d545079efcc8267498467eb7fa0b8577, type: 3}
+  m_Name: DoTZoneSkill_Data
+  m_EditorClassIdentifier: Assembly-CSharp::DoTZoneSkillData
+  windupAnim: Skill_DoTZone_Ready
+  performAnim: Skill_DoTZone_Strike
+  recoveryAnim: 
+  windupTime: 1
+  recoveryTime: 0.5
+  keepSpawnedOnStagger: 0
+  impactDelay: 0.7
+  damage: 1
+  zoneCount: 4
+  radius: 1
+  tickInterval: 0.5
+  warningPrefab: {fileID: 3879621212335839278, guid: 16c192dbfc920db41a63726fd7ebb411, type: 3}
+  zonePrefabs:
+    red: {fileID: 6469071159166449346, guid: 00618436b7ab2d54da06ee454521b9cc, type: 3}
+    blue: {fileID: 5094003268758640872, guid: 42f3017b41d085445ab12cfaf5bb6a99, type: 3}
+    green: {fileID: 3228486749252992563, guid: 09a9a8b21b61e6743aa50e9e8568c3f3, type: 3}

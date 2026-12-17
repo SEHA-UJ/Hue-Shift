@@ -69,9 +69,12 @@
 
 | 대상 | 설정 | 이유 |
 |---|---|---|
-| Idle 클립 | Animation > Loop Time **해제** | 대기 반복 |
+| Idle 클립 | Animation > Loop Time **체크** | 대기 반복 |
 | TakeDamage 클립 | Animation > Loop Time / Loop Pose **둘 다 체크** | 무력화 중 느린 휘청임 반복 |
 | CastSpell, Die 클립 | Animation > Loop Time **해제** | 페이즈 전환 / 사망 1회 재생 |
+| FireBreathAttack 클립 | Animation > Clips + :: Breath_Start 0–14 / Breath_Loop 14–27 (Loop Time·Loop Pose 체크) / Breath_End 27-35 | 오브 스킬 시작·반복·끝 |
+| CrushAttack 클립 | Animation > Clips + :: Crush_Ready 0–12 / Crush_Hold 12-16 (Loop Time·Loop Pose 체크) / Crush_Clap 16-40 | 낙하 스킬 준비·대기·발동 |
+| MeleeAttack02 클립 | Animation > Clips + :: Swipe_Ready 0-5 / Swipe_Hold 5-7 (Loop Time·Loop Pose 체크) / Swipe_Strike 7-35 | 지속 장판 준비·대기·발동 |
 
 ### 보스 페이즈 색 텍스처 (저장소에 없음)
 보스는 페이즈마다 몸 머티리얼을 Assets/04_Materials/Boss/의 빨강·파랑·초록 머티리얼로 교체합니다. 파랑·초록 텍스처는 에셋 원본 텍스처의 색을 바꾼 변형본이라 재배포할 수 없어 저장소에 포함하지 않았습니다. 텍스처가 없으면 파랑·초록 페이즈에서 보스 머티리얼의 텍스처가 비어 보입니다. 

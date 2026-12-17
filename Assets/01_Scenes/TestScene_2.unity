@@ -1063,7 +1063,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 53b3a1b1a8e8b184294896b972ca2bf8, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 947bf7618d8676e4c90275a1a6602961, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &1549731527
 GameObject:

@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(BossState))]
+[RequireComponent(typeof(BossSkillRunner))]
 public class BossController : MonoBehaviour
 {
     [Header("연출 및 전투 대기 시간")]
@@ -10,6 +11,8 @@ public class BossController : MonoBehaviour
     [SerializeField] private float phaseChangeDuration  = 3f;
 
     private BossState state;
+    private BossSkillRunner skillRunner;
+
     private BossAction currentAction = BossAction.Standby;
     private Coroutine actionRoutine;
 
@@ -20,6 +23,7 @@ public class BossController : MonoBehaviour
     void Awake()
     {
         state = GetComponent<BossState>();
+        skillRunner = GetComponent<BossSkillRunner>();
     }
 
     void OnEnable()
@@ -42,6 +46,11 @@ public class BossController : MonoBehaviour
         ChangeAction(BossAction.Combat);
     }
 
+    public void SetArena(BossArena arena)
+    {
+        skillRunner.SetArena(arena);
+    }
+
     private void HandleSubHpDepleted()
     {
         if (currentAction != BossAction.Combat) return;
@@ -54,6 +63,11 @@ public class BossController : MonoBehaviour
     {
         if (currentAction == BossAction.Dead) return;
 
+        if (newAction == BossAction.Stagger)
+            skillRunner.HandleStagger();
+        else if (newAction == BossAction.Dead)
+            skillRunner.HandleDeath();
+
         if (actionRoutine != null)
         {
             StopCoroutine(actionRoutine);
@@ -61,34 +75,36 @@ public class BossController : MonoBehaviour
         }
 
         currentAction = newAction;
-        Debug.Log($"[Boss] 행동 변경: {newAction}", this);
         OnActionChanged?.Invoke(newAction);
+
+        IEnumerator routine = null;
 
         switch (currentAction)
         {
-            case BossAction.Combat: 
-                actionRoutine = StartCoroutine(CombatRoutine());
+            case BossAction.Combat:
+                routine = CombatRoutine();
                 break;
-            case BossAction.Stagger: 
-                actionRoutine = StartCoroutine(StaggerRoutine());
+            case BossAction.Stagger:
+                routine = StaggerRoutine();
                 break;
-            case BossAction.PhaseChange: 
-                actionRoutine = StartCoroutine(PhaseChangeRoutine());
+            case BossAction.PhaseChange:
+                routine = PhaseChangeRoutine();
                 break;
-            case BossAction.Dead: 
-                // 스킬이 만든 오브젝트 정리
+            case BossAction.Dead:
                 break;
         }
-        
+
+        if (routine == null) return;
+
+        Coroutine started = StartCoroutine(routine);
+
+        if (currentAction == newAction)
+            actionRoutine = started;
     }
 
     private IEnumerator CombatRoutine()
     {
-        while (true)
-        {
-            // 스킬 패턴
-            yield return GameFlow.Wait(2f);
-        }
+        yield return skillRunner.RunPattern();
     }
 
     private IEnumerator StaggerRoutine()
