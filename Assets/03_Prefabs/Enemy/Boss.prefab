@@ -1,50 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1796910802041702960
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3457693271945410376}
-  - component: {fileID: 9132366263367411577}
-  m_Layer: 0
-  m_Name: SummonSkill
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3457693271945410376
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1796910802041702960}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8379458918474882771}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9132366263367411577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1796910802041702960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df39e1c3ae31ae84494e6cd1d74ad377, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SummonSkill
-  data: {fileID: 11400000, guid: e0015d8cd6b75604db38ccdf6a673216, type: 2}
 --- !u!1 &4249830469685918103
 GameObject:
   m_ObjectHideFlags: 0
@@ -54,6 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8379458918474882771}
+  - component: {fileID: 4599983590835640349}
+  - component: {fileID: 6404732447328236232}
+  - component: {fileID: 9077430515989944241}
+  - component: {fileID: 846897202249827485}
   m_Layer: 0
   m_Name: Skills
   m_TagString: Untagged
@@ -73,52 +32,56 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2497243252459850242}
-  - {fileID: 3457693271945410376}
-  - {fileID: 1954293429098012396}
-  - {fileID: 5523279494896232338}
+  m_Children: []
   m_Father: {fileID: 4882453379131402400}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &5219895943000626286
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5523279494896232338}
-  - component: {fileID: 4408197176745332129}
-  m_Layer: 0
-  m_Name: DoTZoneSkill
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5523279494896232338
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5219895943000626286}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8379458918474882771}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4408197176745332129
+--- !u!114 &4599983590835640349
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5219895943000626286}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0ff07f27ee5604298f0c4db1c78326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrbSkill
+  data: {fileID: 11400000, guid: 6b83f8a231bd314419ab38d48ee73085, type: 2}
+  firePoint: {fileID: 3394187555216615163}
+--- !u!114 &6404732447328236232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df39e1c3ae31ae84494e6cd1d74ad377, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SummonSkill
+  data: {fileID: 11400000, guid: e0015d8cd6b75604db38ccdf6a673216, type: 2}
+--- !u!114 &9077430515989944241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3167f2ca710d9a4eb960d876d299de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkill
+  data: {fileID: 11400000, guid: 8584c012eedfe08448e71a600173e0ce, type: 2}
+--- !u!114 &846897202249827485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249830469685918103}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 717389913c5998248b9bf7d018b69f43, type: 3}
@@ -176,97 +139,6 @@ MonoBehaviour:
     red: {fileID: 3313255638767428405}
     blue: {fileID: 6273941004726405592}
     green: {fileID: 4327705857305440779}
---- !u!1 &6360797649453217061
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2497243252459850242}
-  - component: {fileID: 7604370491946066420}
-  m_Layer: 0
-  m_Name: OrbSkill
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2497243252459850242
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6360797649453217061}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8379458918474882771}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7604370491946066420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6360797649453217061}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d0ff07f27ee5604298f0c4db1c78326, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrbSkill
-  data: {fileID: 11400000, guid: 6b83f8a231bd314419ab38d48ee73085, type: 2}
-  firePoint: {fileID: 3394187555216615163}
---- !u!1 &8405018003087086821
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1954293429098012396}
-  - component: {fileID: 8630727179568249709}
-  m_Layer: 0
-  m_Name: FallingOrbSkill
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1954293429098012396
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8405018003087086821}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8379458918474882771}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8630727179568249709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8405018003087086821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3167f2ca710d9a4eb960d876d299de4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkill
-  data: {fileID: 11400000, guid: 8584c012eedfe08448e71a600173e0ce, type: 2}
 --- !u!1 &9031182590845016576
 GameObject:
   m_ObjectHideFlags: 0
@@ -785,12 +657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6a0df9d174d6db429c2b7e5939e3a92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSkillRunner
-  pattern:
-  - {fileID: 7604370491946066420}
-  - {fileID: 9132366263367411577}
-  - {fileID: 8630727179568249709}
-  - {fileID: 4408197176745332129}
-  skillInterval: 1.5
+  pattern: {fileID: 11400000, guid: 65e36fbc6267d594ba348297b9888c31, type: 2}
 --- !u!4 &6105168947067202171 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1691136523671558607, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}

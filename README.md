@@ -72,7 +72,7 @@
 | Idle 클립 | Animation > Loop Time **해제** | 대기 반복 |
 | TakeDamage 클립 | Animation > Loop Time / Loop Pose **둘 다 체크** | 무력화 중 느린 휘청임 반복 |
 | CastSpell, Die 클립 | Animation > Loop Time **해제** | 페이즈 전환 / 사망 1회 재생 |
-| FireBreathAttack 클립 | Animation > Clips + :: Breath_Start 0–14 / Breath_Loop 14–27 (Loop Time·Loop Pose 체크) / Breath_End 27-35 추가 | 오브 스킬 시작·반복·끝 |
+| FireBreathAttack 클립 | Animation > Clips + :: Breath_Start 0–14 / Breath_Loop 14–27 (Loop Time·Loop Pose 체크) / Breath_End 27-35 | 오브 스킬 시작·반복·끝 |
 | CrushAttack 클립 | Animation > Clips + :: Crush_Ready 0–12 / Crush_Hold 12-16 (Loop Time·Loop Pose 체크) / Crush_Clap 16-40 | 낙하 스킬 준비·대기·발동 |
 | MeleeAttack02 클립 | Animation > Clips + :: Swipe_Ready 0-5 / Swipe_Hold 5-7 (Loop Time·Loop Pose 체크) / Swipe_Strike 7-35 | 지속 장판 준비·대기·발동 |
 

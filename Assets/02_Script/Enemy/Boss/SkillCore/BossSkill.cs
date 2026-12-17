@@ -12,6 +12,7 @@ public abstract class BossSkill : MonoBehaviour
     protected ColorType CastColor { get; private set; }
 
     protected abstract BossSkillData Data { get; }
+    public BossSkillData SkillData { get { return Data; } }
 
     public void SetUp(BossSkillContext _context)
     {
