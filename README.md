@@ -69,7 +69,7 @@
 
 | 대상 | 설정 | 이유 |
 |---|---|---|
-| Idle 클립 | Animation > Loop Time **해제** | 대기 반복 |
+| Idle 클립 | Animation > Loop Time **체크** | 대기 반복 |
 | TakeDamage 클립 | Animation > Loop Time / Loop Pose **둘 다 체크** | 무력화 중 느린 휘청임 반복 |
 | CastSpell, Die 클립 | Animation > Loop Time **해제** | 페이즈 전환 / 사망 1회 재생 |
 | FireBreathAttack 클립 | Animation > Clips + :: Breath_Start 0–14 / Breath_Loop 14–27 (Loop Time·Loop Pose 체크) / Breath_End 27-35 | 오브 스킬 시작·반복·끝 |
