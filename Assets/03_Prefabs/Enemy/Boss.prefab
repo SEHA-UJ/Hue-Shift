@@ -599,6 +599,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1118817979732992294, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189967981120828446, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3239232871765343934, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4494472479924735629, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829467039426592312, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7090519786321310159, guid: a85bc6cc23795d6498e14aa27c5bfe22, type: 3}
       propertyPath: m_LocalScale.x
       value: 4

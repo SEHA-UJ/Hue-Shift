@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d545079efcc8267498467eb7fa0b8577, type: 3}
   m_Name: DoTZoneSkill_Data
   m_EditorClassIdentifier: Assembly-CSharp::DoTZoneSkillData
-  windupAnim: 
-  performAnim: 
+  windupAnim: Skill_DoTZone_Ready
+  performAnim: Skill_DoTZone_Strike
   recoveryAnim: 
-  windupTime: 0.5
+  windupTime: 1
   recoveryTime: 0.5
   keepSpawnedOnStagger: 0
-  impactDelay: 0.2
+  impactDelay: 0.7
   damage: 1
-  zoneCount: 2
+  zoneCount: 4
   radius: 1
   tickInterval: 0.5
   warningPrefab: {fileID: 3879621212335839278, guid: 16c192dbfc920db41a63726fd7ebb411, type: 3}
