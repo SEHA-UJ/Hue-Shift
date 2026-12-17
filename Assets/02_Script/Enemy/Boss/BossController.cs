@@ -104,10 +104,7 @@ public class BossController : MonoBehaviour
 
     private IEnumerator CombatRoutine()
     {
-        while (true)
-        {
-            yield return skillRunner.RunPattern();
-        }
+        yield return skillRunner.RunPattern();
     }
 
     private IEnumerator StaggerRoutine()
