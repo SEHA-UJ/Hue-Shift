@@ -16,6 +16,7 @@ MonoBehaviour:
   performAnim: 
   recoveryAnim: 
   windupTime: 0.5
+  performDelay: 0
   recoveryTime: 0.5
   keepSpawnedOnStagger: 1
   summonCount: 2

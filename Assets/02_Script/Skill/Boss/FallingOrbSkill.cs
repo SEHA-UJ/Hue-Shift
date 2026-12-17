@@ -32,9 +32,7 @@ public class FallingOrbSkill : BossSkill
 
     protected override IEnumerator Perform()
     {
-        PlayAnimation(data.PerformAnim);;
         yield return GameFlow.Wait(data.ImpactDelay);
-
         FallingOrb prefab = data.OrbPrefabs.Get(CastColor);
 
         if (prefab == null)

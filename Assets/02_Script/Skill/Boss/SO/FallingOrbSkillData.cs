@@ -5,7 +5,7 @@ public class FallingOrbSkillData : BossSkillData
 {
     [Header("발동 타이밍")]
     [SerializeField] private float impactDelay = 0.2f; // 발동 애니 시작 → 손이 맞닿는 순간
-
+    
     [Header("낙하")]
     [SerializeField] private int orbCount = 5;
     [SerializeField] private bool includePlayerPosition = true; // 한 개는 플레이어 위치에 (가만히 있으면 맞게)

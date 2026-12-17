@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1061327331651058421}
   - component: {fileID: 5427715382192696232}
   m_Layer: 0
-  m_Name: Warring
+  m_Name: Warning
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

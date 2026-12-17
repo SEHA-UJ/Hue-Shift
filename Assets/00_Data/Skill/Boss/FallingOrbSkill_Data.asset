@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa70eb6ee0874e4e9fe6d690eddf1e4, type: 3}
   m_Name: FallingOrbSkill_Data
   m_EditorClassIdentifier: Assembly-CSharp::FallingOrbSkillData
-  windupAnim: 
-  performAnim: 
+  windupAnim: Skill_Fall_Ready
+  performAnim: Skill_Fall_Clap
   recoveryAnim: 
-  windupTime: 0.5
-  recoveryTime: 0.5
+  windupTime: 1.2
+  recoveryTime: 0.2
   keepSpawnedOnStagger: 0
   impactDelay: 0.2
   orbCount: 5

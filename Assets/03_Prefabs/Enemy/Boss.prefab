@@ -720,9 +720,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSkillRunner
   pattern:
+  - {fileID: 8630727179568249709}
   - {fileID: 7604370491946066420}
   - {fileID: 9132366263367411577}
-  - {fileID: 8630727179568249709}
   skillInterval: 1.5
 --- !u!4 &6105168947067202171 stripped
 Transform:
