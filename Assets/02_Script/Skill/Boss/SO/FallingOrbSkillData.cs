@@ -7,24 +7,24 @@ public class FallingOrbSkillData : BossSkillData
     [SerializeField] private float impactDelay = 0.2f; // 발동 애니 시작 → 손이 맞닿는 순간
     
     [Header("낙하")]
+    [SerializeField] private int damage = 1;
     [SerializeField] private int orbCount = 5;
-    [SerializeField] private bool includePlayerPosition = true; // 한 개는 플레이어 위치에 (가만히 있으면 맞게)
     [SerializeField] private float dropHeight = 12f;
     [SerializeField] private float fallTime = 0.6f;
     [SerializeField] private float radius = 1.5f;   // 판정 반경 = 경고 원 반경
-    [SerializeField] private int damage = 1;
+    [SerializeField] private bool includePlayerPosition = true; // 한 개는 플레이어 위치에 (가만히 있으면 맞게)
 
     [Header("프리팹")]
     [SerializeField] private ColorSet<GameObject> warningPrefabs; // 바닥 경고 원 (지름 1 기준으로 만들 것)
     [SerializeField] private ColorSet<FallingOrb> orbPrefabs;
 
     public float ImpactDelay { get { return impactDelay; } }
+    public int Damage { get { return damage; } }
     public int OrbCount { get { return orbCount; } }
-    public bool IncludePlayerPosition { get { return includePlayerPosition; } }
     public float DropHeight { get { return dropHeight; } }
     public float FallTime { get { return fallTime; } }
     public float Radius { get { return radius; } }
-    public int Damage { get { return damage; } }
+    public bool IncludePlayerPosition { get { return includePlayerPosition; } }
     public ColorSet<GameObject> WarningPrefabs { get { return warningPrefabs; } }
     public ColorSet<FallingOrb> OrbPrefabs { get { return orbPrefabs; } }
 }

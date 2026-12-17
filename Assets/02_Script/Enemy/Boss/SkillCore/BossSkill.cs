@@ -93,6 +93,23 @@ public abstract class BossSkill : MonoBehaviour
         }
     }
 
+    // 이미 깔린 생성물과 겹치면 안 되는 스킬용
+    protected bool IsTooCloseToSpawned(Vector3 point, float minDistance)
+    {
+        for (int i = 0; i < spawnedObjects.Count; i++)
+        {
+            if (spawnedObjects[i] == null) continue;
+
+            Vector3 offset = spawnedObjects[i].transform.position - point;
+            offset.y = 0f;
+
+            if (offset.magnitude < minDistance)
+                return true;
+        }
+
+        return false;
+    }
+    
     // 스킬 애니 요청
     protected void PlayAnimation(string stateName)
     {
