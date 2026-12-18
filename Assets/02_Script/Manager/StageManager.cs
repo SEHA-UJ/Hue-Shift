@@ -14,12 +14,21 @@ public class StageManager : MonoBehaviour
     [Header("게임오버")]
     [SerializeField] private float gameOverDelay = 2f;
 
+    [Header("플레이어 색")]
+    [SerializeField] private ColorType[] playerColors = { ColorType.Red, ColorType.Blue, ColorType.Green };
+
+
     public StageState CurrentState { get; private set; } = StageState.Playing;
 
     public event Action<StageState> OnStateChanged;
 
     public static StageManager Current { get; private set; }
 
+    public ColorType[] GetPlayerColors()
+    {
+        return (ColorType[])playerColors.Clone();
+    }
+    
     void Awake()
     {
         Current = this;
