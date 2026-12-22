@@ -26,6 +26,7 @@
 - Unity 6000.3.18f1 (URP)
 - Input System 1.19.0
 - AI Navigation 2.0.13
+- ProBuilder 6.0.9 (맵 외곽 Boundary 제작)
 
 ## 프로젝트 열기 전: 외부 에셋 설치
 이 저장소에는 유니티 에셋스토어 에셋이 포함되어 있지 않습니다. (재배포 불가 라이선스)
@@ -37,6 +38,7 @@
 | 일반몹 - 데몬 (빨강) | [FreeTrail] Fantasy Monster 37 Game Ready Creatures | PixeliusVita | https://assetstore.unity.com/packages/3d/characters/creatures/freetrail-fantasy-monster-37-game-ready-creatures-pixeliusvita-382234 |
 | 일반몹 - 해골 (파랑) | Mini Simple Characters | Skeleton | Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
 | 보스 모델·애니메이션 | Fire Demon | https://assetstore.unity.com/packages/3d/characters/creatures/fire-demon-43668 |
+| 레벨 디자인 (지형·장식) | Inferno World Free - Low Poly 3D Models | https://assetstore.unity.com/packages/3d/environments/fantasy/inferno-world-free-low-poly-3d-models-328402 |
 
 ### 설치 방법
 1. 프로젝트를 Unity로 엽니다. (이 시점에는 모델이 비어 보이는 것이 정상입니다)

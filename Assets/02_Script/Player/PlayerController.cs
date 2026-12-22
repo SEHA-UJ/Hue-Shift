@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInputHandler))]
+[RequireComponent(typeof(CharacterController))] 
 public class PlayerController : MonoBehaviour
 {
     [Header("이동 및 시점")]
@@ -10,13 +11,20 @@ public class PlayerController : MonoBehaviour
 
     [Header("점프")]
     [SerializeField] private float jumpPower = 5f;
-    [SerializeField] private float checkeRadius = 0.2f;
+    [SerializeField] private float checkRadius = 0.2f;
     [SerializeField] private Transform checkGround;
     [SerializeField] private LayerMask groundLayer;
 
-    private PlayerInputHandler inputHandler;
+    [Header("중력·경사")]
+    [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private float groundStickVelocity = -2f; // 서 있을 때 살짝 아래로 눌러둠
+    [SerializeField] private float steepSlideSpeed = 6f; // 가파른 면에 올라섯을 때 미끄러지는 속도
 
-    private Rigidbody rb;
+    private PlayerInputHandler inputHandler;
+    private CharacterController controller;
+
+    private float vVelocity; // 위아래 속도
+    private Vector3 groundNormal = Vector3.up; // 마지막으로 밟은 면의 방향
 
     private float yaw;
     public float Yaw { get { return yaw; } }
@@ -29,73 +37,109 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         inputHandler = GetComponent<PlayerInputHandler>();
-        rb = GetComponent<Rigidbody>();
+        controller = GetComponent<CharacterController>(); 
         yaw = transform.eulerAngles.y;
     }
 
     void Update()
     {
         yaw += inputHandler.LookInput.x * lookSeneitivity;
-    }
 
-    void FixedUpdate()
-    {
-        CheckGround();
         Rotate();
-        Move();
+        CheckGround();
         Jump();
+        ApplyGravity(); 
+        Move();
     }
 
+    private void Rotate() => transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+    // 바닥 판정
     private void CheckGround()
     {
-        isGrounded = Physics.CheckSphere(checkGround.position, checkeRadius, groundLayer);
+        isGrounded = controller.isGrounded;
+
+        if (!isGrounded)
+            groundNormal = Vector3.up;
     }
 
-    private void Rotate()
+    // 점프 가능 판정
+    private bool CanJump()
     {
-        rb.MoveRotation(Quaternion.Euler(0f, yaw, 0f));
+        if (!isGrounded) return false;
+
+        return Physics.CheckSphere(checkGround.position, checkRadius, groundLayer);
+    }
+
+    // 실제 점프를 담당
+    private void Jump()
+    {
+        // 이중에서 누른 점프가 쌓이지 않도록 방지
+        if (!inputHandler.ConsumeJump()) return;
+
+        if (!CanJump()) return;
+
+        vVelocity = jumpPower; // 위쪽 속도를 직접 넣음
+
+        OnJumped?.Invoke();
+    }
+
+    // 중력
+    private void ApplyGravity()
+    {
+        if (isGrounded && vVelocity < 0f)
+        {
+            vVelocity = groundStickVelocity;
+            return;
+        }
+
+        vVelocity += gravity * Time.deltaTime;
     }
 
     private void Move()
     {
         Vector2 input = inputHandler.MoveInput;
+        Vector3 hVelocity = Vector3.zero;
 
-        if (input.sqrMagnitude < 0.01f)
+        if (input.sqrMagnitude >= 0.01f)
         {
-            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
-            return;
+            // 바라보는 방향 기준으로 이동 방향 전환
+            Vector3 inputDir = new Vector3(input.x, 0f, input.y);
+            Vector3 moveDir = Quaternion.Euler(0f, yaw, 0f) * inputDir;
+
+            moveDir = Vector3.ClampMagnitude(moveDir, 1f);
+            hVelocity = moveDir * moveSpeed;
         }
 
-        // 바라보는 방향 기준으로 이동 방향 전환
-        Vector3 inputDir = new Vector3(input.x, 0f, input.y);
-        Vector3 moveDir = Quaternion.Euler(0f, yaw, 0f) * inputDir;
+        // 수평 이동 + 가파른 면 미끄러짐 + 위아래 속도를 한 번에 이동
+        Vector3 velocity = hVelocity + GetSteepSlideVelocity() + Vector3.up * vVelocity;
+        controller.Move(velocity * Time.deltaTime);
 
-        moveDir = Vector3.ClampMagnitude(moveDir, 1f);
-
-        // 수평 속도만 바꾸고 수직 속도는 물리 그대로
-        Vector3 velocity = rb.linearVelocity;
-        velocity.x = moveDir.x * moveSpeed;
-        velocity.z = moveDir.z * moveSpeed;
-
-        rb.linearVelocity = velocity;
+        // 천장에 머리를 박으면 위로 가던 속도를 제거
+        if ((controller.collisionFlags & CollisionFlags.Above) != 0 && vVelocity > 0f)
+            vVelocity = 0f;
     }
 
-    private void Jump()
+    // 가파른 벽에선 미끄러지게
+    private Vector3 GetSteepSlideVelocity()
     {
-        // 이중에서 누른 점프가 쌓이지 않도록 방지
-        if (!inputHandler.ConsumeJump())
-            return;
+        if (!isGrounded) return Vector3.zero;
 
-        if (!isGrounded)
-            return;
+        float slopeAngle = Vector3.Angle(groundNormal, Vector3.up);
 
-        // 떨어지던 속도가 남아 점프 높이를 다르게 하는 걸 방지
-        Vector3 velocity = rb.linearVelocity;
-        velocity.y = 0f;
-        rb.linearVelocity = velocity;
+        if (slopeAngle <= controller.slopeLimit)
+            return Vector3.zero;
 
-        rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
-        OnJumped?.Invoke();
+        // 면을 따라 내려가는 방향
+        Vector3 downSlope = Vector3. ProjectOnPlane(Vector3.down, groundNormal).normalized;
+        return downSlope * steepSlideSpeed;
     }
 
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        float footHeight = controller.bounds.min.y + controller.radius;
+
+        if (hit.point.y <= footHeight)
+            groundNormal = hit.normal;
+    }
 }

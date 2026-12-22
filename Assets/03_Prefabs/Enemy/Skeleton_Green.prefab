@@ -334,8 +334,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   attack: {fileID: 6616687533680636837}
-  detectRange: 5
-  loseRange: 10
+  detectRange: 10
+  loseRange: 15
   dieDuration: 1
   deathEffect: {fileID: 3687957108038353402, guid: 4a27daf807181464abb41f29de728e72, type: 3}
 --- !u!114 &-2116232756589711300
