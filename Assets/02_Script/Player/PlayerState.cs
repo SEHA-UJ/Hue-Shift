@@ -17,6 +17,8 @@ public class PlayerState : MonoBehaviour, IDamageable
     private ColorType currentColor;
     private bool isDead;
 
+    private ColorType[] availableColors; // 스테이지에서 쓸 수 있는 색
+
     #region [ Public Properties ]
     public int MaxHp { get { return maxHp; } }
     public int CurrentHp { get { return currentHp; } }
@@ -47,7 +49,9 @@ public class PlayerState : MonoBehaviour, IDamageable
 
     void Start()
     {
-        SetColor(startColor);
+        availableColors = LoadAvailableColors();
+        
+        SetColor(PickStartColor());
         OnHpChanged?.Invoke(currentHp, maxHp);
     }
 
@@ -63,7 +67,7 @@ public class PlayerState : MonoBehaviour, IDamageable
     
     public void Swap()
     {
-        SetColor(ColorRule.NextColor(currentColor));
+        SetColor(GetNextAvailableColor(currentColor));
     }
 
     private void SetColor(ColorType color)
@@ -74,6 +78,40 @@ public class PlayerState : MonoBehaviour, IDamageable
             aura.Show(color);
 
         OnColorChanged?.Invoke(color);
+    }
+
+    // 스테이지 설정을 읽기
+    private ColorType[] LoadAvailableColors()
+    {
+        if (StageManager.Current != null)
+        {
+            ColorType[] stageColors = StageManager.Current.GetPlayerColors();
+
+            if (stageColors.Length > 0)
+                return stageColors;
+        }
+
+        return new ColorType[] { ColorType.Red, ColorType.Blue, ColorType.Green };
+    }
+
+    // 시작 색이 이번 스테이지에서 못 쓰는 색이면 목록의 첫 색으로
+    private ColorType PickStartColor()
+    {
+        if (Array.IndexOf(availableColors, startColor) >= 0)
+            return startColor;
+
+        return availableColors[0];
+    }
+
+    // 목록 안에서 다음 색. 마지막이면 처음으로
+    private ColorType GetNextAvailableColor(ColorType current)
+    {
+        int index = Array.IndexOf(availableColors, current);
+
+        if (index < 0 )
+            return availableColors[0];
+
+        return availableColors[(index + 1) % availableColors.Length];
     }
 
     // ===== 피격 =====

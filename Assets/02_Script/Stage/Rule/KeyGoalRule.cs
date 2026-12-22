@@ -1,14 +1,22 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(StageManager))]
 public class KeyGoalRule : MonoBehaviour
 {
     [Header("씬 오브젝트")]
-    [SerializeField] private KeyItem key;
+    [SerializeField] private KeyItem[] keys;
     [SerializeField] private GoalPoint goal;
 
     private StageManager stage;
-    private bool hasKey;
+
+    private int collectedCount;
+    public int CollectedCount { get { return collectedCount; } }
+
+    public int RequiredCount { get {return keys.Length; } }
+
+    public event Action<int, int> OnKeyCountChanged; // 모은 수, 필요 수
+    public event Action OnGoalDenied; // 열쇠가 모자란 채로 골에 들어올 경우
 
     void Awake()
     {
@@ -17,18 +25,28 @@ public class KeyGoalRule : MonoBehaviour
 
     void OnEnable()
     {
-        if (key != null)
-            key.OnCollected += HandleKeyCollected;
+        for (int i = 0; i < keys.Length; i++)
+        {
+            if (keys[i] == null)
+            {
+                Debug.LogWarning($"KeyGoalRule: 열쇠 목록 {i}번이 비어 있습니다.", this);
+                continue;
+            }
+
+            keys[i].OnCollected += HandleKeyCollected;
+        }
 
         if (goal != null)
             goal.OnPlayerEntered += HandleGoalEntered;
-
     }
 
     void OnDisable()
     {
-        if (key != null)
-            key.OnCollected -= HandleKeyCollected;
+        for (int i = 0; i < keys.Length; i++)
+        {
+            if (keys[i] != null)
+                keys[i].OnCollected -= HandleKeyCollected;
+        }
 
         if (goal != null)
             goal.OnPlayerEntered -= HandleGoalEntered;
@@ -36,16 +54,15 @@ public class KeyGoalRule : MonoBehaviour
 
     private void HandleKeyCollected()
     {
-        hasKey = true;
-        Debug.Log("[StageManager] 열쇠 획득");
+        collectedCount++;
+        OnKeyCountChanged?.Invoke(collectedCount, RequiredCount);
     }
 
     private void HandleGoalEntered()
     {
-        if (!hasKey)
+        if (collectedCount < RequiredCount)
         {
-            // "열쇠가 필요합니다" 안내 UI로 바꿀 자리
-            Debug.Log("[KeyGoalRule] 열쇠가 필요합니다");
+            OnGoalDenied?.Invoke();
             return;
         }
 
