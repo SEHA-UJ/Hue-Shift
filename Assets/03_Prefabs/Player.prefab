@@ -673,8 +673,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 8
   lookSeneitivity: 0.2
-  jumpPower: 6
-  checkeRadius: 0.2
+  jumpPower: 5
+  checkRadius: 0.2
   checkGround: {fileID: 2466562959304601903}
   groundLayer:
     serializedVersion: 2
