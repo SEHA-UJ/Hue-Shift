@@ -372,5 +372,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   modelRoot: {fileID: 2142555947123358642}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
-  flashIntensity: 2
+  flashIntensity: 1.96
   flashDuration: 0.1

@@ -304,7 +304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HitFlash
   modelRoot: {fileID: 9110268305762228109}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
-  flashIntensity: 2
+  flashIntensity: 1.96
   flashDuration: 0.1
 --- !u!4 &8716029754493879632 stripped
 Transform:
