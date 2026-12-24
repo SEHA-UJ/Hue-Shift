@@ -272,7 +272,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5564921783921780322}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -334,8 +334,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   attack: {fileID: 6616687533680636837}
-  detectRange: 5
-  loseRange: 10
+  detectRange: 10
+  loseRange: 15
   dieDuration: 1
   deathEffect: {fileID: 3687957108038353402, guid: 4a27daf807181464abb41f29de728e72, type: 3}
 --- !u!114 &-2116232756589711300
