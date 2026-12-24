@@ -695,7 +695,7 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 128
+      m_Bits: 192
     IgnoreTag: Player
     CameraRadius: 0.25
     DampingIntoCollision: 0

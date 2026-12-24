@@ -717,7 +717,7 @@ MonoBehaviour:
   aimCam: {fileID: 0}
   aimLayers:
     serializedVersion: 2
-    m_Bits: 5312
+    m_Bits: 1216
   projectilePrefab:
     red: {fileID: 7805486480421634123, guid: 9d77d98052df5eb4fbd5fe7c78cd3166, type: 3}
     blue: {fileID: 7805486480421634123, guid: 7397740bba9f55e48acc5e1dd4e67f49, type: 3}
