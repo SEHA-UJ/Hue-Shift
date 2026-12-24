@@ -17,8 +17,8 @@ MonoBehaviour:
     sceneName: 00. Lobby
   stageScenes:
   - sceneAsset: {fileID: 102900000, guid: 2c52cb78af116a143bb9a39aca888eb5, type: 3}
-    sceneName: TestScene
-  - sceneAsset: {fileID: 102900000, guid: 16efaea8eecff584da155b760618a1bc, type: 3}
-    sceneName: TestScene_2
+    sceneName: 01. Stage_1
+  - sceneAsset: {fileID: 102900000, guid: 85e61c1be7c99034285bcec3002df4da, type: 3}
+    sceneName: 02. Stage_2
   - sceneAsset: {fileID: 102900000, guid: 220a5afbe4087cb4399ae66d51fa6579, type: 3}
     sceneName: TestScene_3

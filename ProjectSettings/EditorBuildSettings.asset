@@ -12,10 +12,10 @@ EditorBuildSettings:
     path: Assets/01_Scenes/01. Stage_1.unity
     guid: 2c52cb78af116a143bb9a39aca888eb5
   - enabled: 1
-    path: Assets/01_Scenes/TestScene_2.unity
-    guid: 16efaea8eecff584da155b760618a1bc
+    path: Assets/01_Scenes/02. Stage_2.unity
+    guid: 85e61c1be7c99034285bcec3002df4da
   - enabled: 1
-    path: Assets/01_Scenes/TestScene_3.unity
+    path: Assets/01_Scenes/03. Boss.unity
     guid: 220a5afbe4087cb4399ae66d51fa6579
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
