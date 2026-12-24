@@ -446,7 +446,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraTarget
   player: {fileID: -5350630941056883153}
-  fixedPitch: 20
+  inputHandler: {fileID: -8539819974063890790}
+  pitchSensitivity: 0.2
+  startPitch: 20
+  minPitch: -15
+  maxPitch: 50
 --- !u!1001 &6598571183915307567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -710,6 +714,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   shotPoint: {fileID: 4928449294153670236}
+  aimCam: {fileID: 0}
+  aimLayers:
+    serializedVersion: 2
+    m_Bits: 5312
   projectilePrefab:
     red: {fileID: 7805486480421634123, guid: 9d77d98052df5eb4fbd5fe7c78cd3166, type: 3}
     blue: {fileID: 7805486480421634123, guid: 7397740bba9f55e48acc5e1dd4e67f49, type: 3}
@@ -747,7 +755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHitFlash
   modelRoot: {fileID: 4939180031496243186}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
-  flashIntensity: 2
+  flashIntensity: 1.37
   flashDuration: 0.1
 --- !u!4 &6601448410835762897 stripped
 Transform:

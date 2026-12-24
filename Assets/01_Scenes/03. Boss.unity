@@ -4251,7 +4251,7 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 4224
+      m_Bits: 4288
     IgnoreTag: Player
     CameraRadius: 0.25
     DampingIntoCollision: 0
@@ -6785,7 +6785,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -7669,10 +7669,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 76321856094971020, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
-      propertyPath: minPitch
-      value: -15
-      objectReference: {fileID: 0}
     - target: {fileID: 1446115850334054641, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
       propertyPath: target
       value: 
@@ -7681,6 +7677,10 @@ PrefabInstance:
       propertyPath: modelRoot
       value: 
       objectReference: {fileID: 1222766567}
+    - target: {fileID: 4776226288407123604, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
+      propertyPath: aimCam
+      value: 
+      objectReference: {fileID: 1052929186}
     - target: {fileID: 4776226288407123604, guid: 00d8abb95ddab684fa2a6d6578491ebb, type: 3}
       propertyPath: projectileStats.speed
       value: 25
@@ -12801,6 +12801,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1189990474389631710, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2180601319909482473, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -12855,19 +12859,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3819732457223527417, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3819732457223527417, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3819732457223527417, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 100.240005
       objectReference: {fileID: 0}
     - target: {fileID: 3819732457223527417, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 5348991379800901020, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_Name
@@ -12967,7 +12971,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6264503383317721356, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 40.22
       objectReference: {fileID: 0}
     - target: {fileID: 6264503383317721356, guid: 469eceebde789e44490ae3ee85ae2890, type: 3}
       propertyPath: m_AnchoredPosition.x
