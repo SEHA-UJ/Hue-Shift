@@ -14,15 +14,12 @@ public class ImpactDomeEffect : MonoBehaviour
     [Header("테두리 두께 (세로축: Fresnel 값, 클수록 얇음)")]
     [SerializeField] private string fresnelProperty = "_Fresnel_Power";
     [SerializeField] private AnimationCurve fresnelCurve = new AnimationCurve(
-        new Keyframe(0f, 1f),
-        new Keyframe(1f, 5f));
+        new Keyframe(0f, 1f), new Keyframe(1f, 5f));
 
     [Header("투명도 (세로축: 1 = 불투명, 0 = 투명)")]
     [SerializeField] private string alphaProperty = "_Fade_Alpha";
     [SerializeField] private AnimationCurve alphaCurve = new AnimationCurve(
-        new Keyframe(0f, 1f),
-        new Keyframe(0.5f, 0.8f),
-        new Keyframe(1f, 0f));
+        new Keyframe(0f, 1f), new Keyframe(0.5f, 0.8f), new Keyframe(1f, 0f));
 
     private Renderer domeRenderer;
     private MaterialPropertyBlock propertyBlock;

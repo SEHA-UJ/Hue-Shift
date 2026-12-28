@@ -12,6 +12,12 @@ public class DoTZone : MonoBehaviour
     private bool isActive;
 
     private PlayerState playerInside;
+    private SpawnPopIn popIn;
+
+    void Awake()
+    {
+        popIn = GetComponent<SpawnPopIn>();
+    }
 
     public void Activate(ColorType color, int damageAmount, float interval)
     {
@@ -19,6 +25,9 @@ public class DoTZone : MonoBehaviour
         damage = damageAmount;
         tickInterval = Mathf.Max(interval, 0.05f);
         isActive = true;
+        
+        if (popIn != null)
+            popIn.Play();
     }
 
     void OnTriggerEnter(Collider other)

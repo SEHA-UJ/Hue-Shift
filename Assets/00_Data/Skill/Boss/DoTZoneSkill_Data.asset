@@ -21,7 +21,7 @@ MonoBehaviour:
   impactDelay: 0.7
   damage: 1
   zoneCount: 4
-  radius: 1
+  radius: 1.5
   tickInterval: 0.5
   warningPrefab: {fileID: 3879621212335839278, guid: 16c192dbfc920db41a63726fd7ebb411, type: 3}
   zonePrefabs:
