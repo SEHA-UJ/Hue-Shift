@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3674207956741509596, guid: cdb74b489cb83744cb77dc71af2eefbb, type: 3}
+      propertyPath: hitEffect
+      value: 
+      objectReference: {fileID: 6409574505395157481, guid: 26a19a8e78b80ab41b2a765fab08398e, type: 3}
     - target: {fileID: 6958612893423770359, guid: cdb74b489cb83744cb77dc71af2eefbb, type: 3}
       propertyPath: m_Name
       value: FallingOrb_Blue

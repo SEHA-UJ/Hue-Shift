@@ -63,6 +63,6 @@ Material:
     - _Streak_Speed_Y: 2
     - _Vertical_Fade_Power: 1.45
     m_Colors:
-    - _Base_Color: {r: 0, g: 0.5022459, b: 1, a: 1}
+    - _Base_Color: {r: 0, g: 0.47843137, b: 1, a: 0.7529412}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
