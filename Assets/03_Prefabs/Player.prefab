@@ -719,9 +719,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1216
   projectilePrefab:
-    red: {fileID: 7805486480421634123, guid: 9d77d98052df5eb4fbd5fe7c78cd3166, type: 3}
-    blue: {fileID: 7805486480421634123, guid: 7397740bba9f55e48acc5e1dd4e67f49, type: 3}
-    green: {fileID: 7805486480421634123, guid: e94cc3659ecc6114085edc5610a4a021, type: 3}
+    red: {fileID: 3488731197348569867, guid: 6f65f94d5077b974db04371e2d758c49, type: 3}
+    blue: {fileID: 3686019678220382755, guid: 62fd5690153ab7147adaa8064a79fdae, type: 3}
+    green: {fileID: 2753104758317208767, guid: 4a47196418382194e83f8c4c7139a2e2, type: 3}
   projectileStats:
     damage: 1
     speed: 10
