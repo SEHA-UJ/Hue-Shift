@@ -52,7 +52,7 @@ Material:
     - _Vein_Intensity: 0.281
     - _Vein_Scale: 2.72
     m_Colors:
-    - _Body_Color: {r: 0, g: 0.45014358, b: 1, a: 0}
+    - _Body_Color: {r: 0, g: 0.47843137, b: 1, a: 0.7529412}
     - _Edge_Color: {r: 0, g: 1, b: 0.16730332, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

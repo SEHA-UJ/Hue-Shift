@@ -23,17 +23,19 @@ public class EnemyState : MonoBehaviour, IDamageable
         currentHp = maxHp;
     }
     
-    public void TakeDamage(int amount, ColorType attackColor)
+    public bool TakeDamage(int amount, ColorType attackColor)
     {
-        if (isDead) return;
+        if (isDead) return false;
 
-        if (!ColorRule.CanDamageEnemy(attackColor, myColor)) return;
+        if (!ColorRule.CanDamageEnemy(attackColor, myColor)) return false;
 
         currentHp = Mathf.Max(currentHp - amount, 0);
         OnDamaged?.Invoke();
 
         if (currentHp == 0)
             Die();
+
+        return true;
     }
 
     private void Die()

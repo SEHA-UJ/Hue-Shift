@@ -5,6 +5,9 @@ public class FallingOrb : MonoBehaviour
     [Header("맞을 수 있는 대상")]
     [SerializeField] private LayerMask hitLayers; // Player
 
+    [Header("이펙트")]
+    [SerializeField] private GameObject hitEffect;
+
     private Vector3 startPoint;
     private Vector3 landPoint;
 
@@ -61,6 +64,9 @@ public class FallingOrb : MonoBehaviour
                 break; // 콜라이더가 여러 개여도 한 번만
             }
         }
+
+        if (hitEffect != null)
+            Instantiate(hitEffect, transform.position, Quaternion.identity);
 
         Destroy(gameObject);
     }

@@ -6943,8 +6943,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 643440565}
-  - component: {fileID: 643440567}
   - component: {fileID: 643440566}
+  - component: {fileID: 643440567}
   m_Layer: 0
   m_Name: Tirgger
   m_TagString: Untagged
@@ -6979,8 +6979,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3592ae0212fb504c992155d9df0fc80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalPoint
---- !u!64 &643440567
-MeshCollider:
+--- !u!65 &643440567
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6997,10 +6997,9 @@ MeshCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4119217326339772517, guid: 215163f2e26694241836022a54f5e6ae, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 8, y: 1, z: 8}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1001 &651117366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7274,14 +7273,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993048138}
     m_Modifications:
-    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
-      propertyPath: m_Name
-      value: BarrierWall_Green
-      objectReference: {fileID: 0}
-    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
-      propertyPath: m_Layer
-      value: 12
-      objectReference: {fileID: 0}
     - target: {fileID: 5246973873176181846, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
       propertyPath: m_LocalScale.x
       value: 8
@@ -7325,6 +7316,14 @@ PrefabInstance:
     - target: {fileID: 5246973873176181846, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.036
+      objectReference: {fileID: 0}
+    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
+      propertyPath: m_Name
+      value: BarrierWall_Green
+      objectReference: {fileID: 0}
+    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20616,7 +20615,7 @@ Transform:
   m_GameObject: {fileID: 1514640996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.41569832, z: -0, w: 0.9095026}
-  m_LocalPosition: {x: -54.16, y: 6.93, z: 22.14}
+  m_LocalPosition: {x: -53.3, y: 6.93, z: 21.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -20646,7 +20645,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 216129491594329198, guid: 14f983802e7a8dd40b5580f58710adfb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.92
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 216129491594329198, guid: 14f983802e7a8dd40b5580f58710adfb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20654,7 +20653,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 216129491594329198, guid: 14f983802e7a8dd40b5580f58710adfb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 216129491594329198, guid: 14f983802e7a8dd40b5580f58710adfb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25049,14 +25048,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1993048138}
     m_Modifications:
-    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
-      propertyPath: m_Name
-      value: BarrierWall_Green (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
-      propertyPath: m_Layer
-      value: 12
-      objectReference: {fileID: 0}
     - target: {fileID: 5246973873176181846, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
       propertyPath: m_LocalScale.x
       value: 15
@@ -25100,6 +25091,14 @@ PrefabInstance:
     - target: {fileID: 5246973873176181846, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
+      propertyPath: m_Name
+      value: BarrierWall_Green (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5761707158344972605, guid: 7454ad00a841a0a4b8417bfbc47acd78, type: 3}
+      propertyPath: m_Layer
+      value: 12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

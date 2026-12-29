@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1061327331651058421, guid: a284bd47ab371df40ba6646292716832, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 0.20863485
       objectReference: {fileID: 0}
     - target: {fileID: 1061327331651058421, guid: a284bd47ab371df40ba6646292716832, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 1
+      value: 0.8616352
       objectReference: {fileID: 0}
     - target: {fileID: 1061327331651058421, guid: a284bd47ab371df40ba6646292716832, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.44409752
+      value: 0.49661282
       objectReference: {fileID: 0}
     - target: {fileID: 1532345808183323073, guid: a284bd47ab371df40ba6646292716832, type: 3}
       propertyPath: m_LocalPosition.x
@@ -62,7 +62,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5089967787393829063, guid: a284bd47ab371df40ba6646292716832, type: 3}
       propertyPath: m_Name
-      value: Warring_Green
+      value: Warning_Green
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

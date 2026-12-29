@@ -2,12 +2,16 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    [Header("이펙트")]
+    [SerializeField] private GameObject hitEffect;
+
     private Rigidbody rb;
 
     private ColorType attackColor;
     private int damage;
     private float maxDistance;
     private Vector3 spawnPoint;
+    private Vector3 moveDir;
 
     private bool isLaunched;
     private bool hasHit;
@@ -26,7 +30,8 @@ public class Projectile : MonoBehaviour
         maxDistance = state.maxDistance;
 
         spawnPoint = transform.position;
-        rb.linearVelocity = dir.normalized * state.speed;
+        moveDir = dir.normalized;
+        rb.linearVelocity = moveDir * state.speed;
 
         isLaunched = true;
     }
@@ -34,6 +39,7 @@ public class Projectile : MonoBehaviour
     void Update()
     {
         if (!isLaunched) return;
+
         if (Vector3.Distance(spawnPoint, transform.position) >= maxDistance)
             Destroy(gameObject);
     }
@@ -48,9 +54,22 @@ public class Projectile : MonoBehaviour
         hasHit  = true;
 
         IDamageable target = other.GetComponentInParent<IDamageable>();
-        if (target != null)
-            target.TakeDamage(damage, attackColor);
 
+        bool isBlocked = false;
+        
+        if (target != null)
+            isBlocked = !target.TakeDamage(damage, attackColor);
+
+        if (!isBlocked)
+            SpawnHitEffect();
+            
         Destroy(gameObject);
+    }
+
+    private void SpawnHitEffect()
+    {
+        if (hitEffect == null) return;
+
+        Instantiate(hitEffect, transform.position, Quaternion.LookRotation(-moveDir));
     }
 }

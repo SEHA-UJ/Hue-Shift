@@ -116,11 +116,11 @@ public class PlayerState : MonoBehaviour, IDamageable
 
     // ===== 피격 =====
 
-    public void TakeDamage(int amount, ColorType attackColor)
+    public bool TakeDamage(int amount, ColorType attackColor)
     {
-        if (isDead) return;
+        if (isDead) return false;
 
-        if (!ColorRule.CanDamagePlayer(attackColor, currentColor)) return;
+        if (!ColorRule.CanDamagePlayer(attackColor, currentColor)) return false;
 
         currentHp = Mathf.Max(currentHp - amount, 0);
         OnHpChanged?.Invoke(currentHp, maxHp);
@@ -128,6 +128,8 @@ public class PlayerState : MonoBehaviour, IDamageable
 
         if (currentHp == 0)
             Die();
+
+        return true;
     }
 
     private void Die()

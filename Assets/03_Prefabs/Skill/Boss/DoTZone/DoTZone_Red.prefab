@@ -54,11 +54,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4153229546773263799, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0
+      value: 0.19666052
       objectReference: {fileID: 0}
     - target: {fileID: 4153229546773263799, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683158033407368406, guid: e156329e956a0244596333109ab92cf8, type: 3}
+      propertyPath: targetColor.g
+      value: 0.19666052
       objectReference: {fileID: 0}
     - target: {fileID: 5839185102279835393, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -78,15 +82,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8871511067673408284, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0.2060637
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8871511067673408284, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0.2060637
+      value: 0.19666052
       objectReference: {fileID: 0}
     - target: {fileID: 8871511067673408284, guid: e156329e956a0244596333109ab92cf8, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.9496855
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

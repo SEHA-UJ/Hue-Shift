@@ -19,17 +19,18 @@ MonoBehaviour:
   recoveryTime: 0.2
   keepSpawnedOnStagger: 0
   impactDelay: 0.2
-  orbCount: 5
-  includePlayerPosition: 1
-  dropHeight: 12
-  fallTime: 2
-  radius: 1.5
   damage: 1
+  orbCount: 5
+  dropHeight: 20
+  fallAngle: 60
+  fallTime: 2
+  radius: 2
+  includePlayerPosition: 1
   warningPrefabs:
     red: {fileID: 9205820654853976175, guid: 490562988a48a8846b0d75a6c2c40c35, type: 3}
     blue: {fileID: 8424927666119059269, guid: 832d03782f5572744afca616a1bffc81, type: 3}
     green: {fileID: 8424927666119059269, guid: 780bbde62b93d9244be562106a238f88, type: 3}
   orbPrefabs:
-    red: {fileID: 4135521592280660808, guid: 7caa9274256d03941840afca6b188f3f, type: 3}
-    blue: {fileID: 9073757668754866488, guid: 8582ddba462eef3479916b2cd1b7e4ab, type: 3}
-    green: {fileID: 9069212973742935964, guid: 75684cf816b7b5149aa593515f9f8b5f, type: 3}
+    red: {fileID: 4171918932362958622, guid: aed24a7e601a9c34cb3d15343f89b270, type: 3}
+    blue: {fileID: 3607871454226942553, guid: 5ec59b71a12e48d4cbe945ae89417c52, type: 3}
+    green: {fileID: 3601578351413376371, guid: c19b0c1ad8e16e3419dcfebc1829900c, type: 3}
