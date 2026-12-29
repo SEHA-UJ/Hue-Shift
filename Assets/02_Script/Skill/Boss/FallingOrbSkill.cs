@@ -43,9 +43,10 @@ public class FallingOrbSkill : BossSkill
 
         for (int i = 0; i < landPoints.Count; i++)
         {
-            Vector3 spawnPoint = landPoints[i] + Vector3.up * data.DropHeight;
+            Vector3 spawnPoint = GetSpawnPoint(landPoints[i]);
+            Quaternion facing = Quaternion.LookRotation(landPoints[i], - spawnPoint);
 
-            FallingOrb orb = Instantiate(prefab, spawnPoint, Quaternion.identity);
+            FallingOrb orb = Instantiate(prefab, spawnPoint, facing);
             Register(orb.gameObject);
 
             orb.Launch(landPoints[i], data.FallTime, CastColor, data.Damage, data.Radius);
@@ -53,6 +54,25 @@ public class FallingOrbSkill : BossSkill
 
         // 착지할 때까지 기다림 → 그동안 경고 원이 남아 있다가 끝나면 제거
         yield return GameFlow.Wait(data.FallTime);
+    }
+
+    // 착지 지점에서 거꾸로 계산: 보스 쪽으로 수평 거리만큼, 위로 높이만큼
+    private Vector3 GetSpawnPoint(Vector3 landPoint)
+    {
+        // 착지 지점 -> 보스 방향 (수평)
+        Vector3 toBoss = transform.position - landPoint;
+        toBoss.y = 0f;
+
+        // 거리상 사선 낙하가 어려울 경우 수직 낙하
+        if (toBoss.sqrMagnitude < 0.01f)
+            return landPoint + Vector3.up * data.DropHeight;
+        
+        toBoss.Normalize();
+
+        // 수평 거리 = 높이/tan(각도) 각도가 낮을수록 멀어짐 (60° → 높이의 약 0.58배)
+        float hDistance = data.DropHeight / Mathf.Tan(data.FallAngle * Mathf.Deg2Rad);
+
+        return landPoint + toBoss * hDistance + Vector3.up * data.DropHeight;
     }
 
     private Vector3 PickLandPoint(int index)

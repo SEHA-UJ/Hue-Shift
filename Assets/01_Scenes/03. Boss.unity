@@ -10991,10 +10991,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 195964964833624828, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
-      propertyPath: pattern
-      value: 
-      objectReference: {fileID: 11400000, guid: 058e101c34c15584a84f86b88e311b5d, type: 2}
     - target: {fileID: 4882453379131402400, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
       propertyPath: m_LocalScale.x
       value: 4
@@ -11051,14 +11047,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
-    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
-      propertyPath: maxHp
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
-      propertyPath: maxSubHp
-      value: 3
-      objectReference: {fileID: 0}
+    - target: {fileID: 6879303314087118979, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a58941f9447a69842a80442504ad59e4, type: 2}
     - target: {fileID: 8905975565641657229, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
       propertyPath: m_Size.z
       value: 4
