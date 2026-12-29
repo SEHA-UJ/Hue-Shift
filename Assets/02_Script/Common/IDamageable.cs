@@ -4,5 +4,5 @@ using UnityEngine;
 public interface IDamageable
 {
    event Action OnDamaged;
-   void TakeDamage(int amount, ColorType attackColor);
+   bool TakeDamage(int amount, ColorType attackColor);
 }

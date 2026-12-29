@@ -54,10 +54,15 @@ public class Projectile : MonoBehaviour
         hasHit  = true;
 
         IDamageable target = other.GetComponentInParent<IDamageable>();
-        if (target != null)
-            target.TakeDamage(damage, attackColor);
 
-        SpawnHitEffect();
+        bool isBlocked = false;
+        
+        if (target != null)
+            isBlocked = !target.TakeDamage(damage, attackColor);
+
+        if (!isBlocked)
+            SpawnHitEffect();
+            
         Destroy(gameObject);
     }
 

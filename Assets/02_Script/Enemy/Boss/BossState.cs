@@ -61,10 +61,10 @@ public class BossState : MonoBehaviour, IDamageable
         OnSubHpChanged?.Invoke(currentSubHp, maxSubHp);
     }
 
-    public void TakeDamage(int amount, ColorType attackColor)
+    public bool TakeDamage(int amount, ColorType attackColor)
     {
-        if (isDead || isInvincible) return;
-        if (!ColorRule.CanDamageEnemy(attackColor, CurrentColor)) return;
+        if (isDead || isInvincible) return false;
+        if (!ColorRule.CanDamageEnemy(attackColor, CurrentColor)) return false;
 
         if (isStaggered)
             currentHp = Mathf.Max(currentHp - amount * staggerDamageMultiplier, 0);
@@ -81,11 +81,13 @@ public class BossState : MonoBehaviour, IDamageable
         if (currentHp == 0)
         {
             Die();
-            return;
+            return true;
         }
 
         if (!isStaggered && currentSubHp == 0)
             OnSubHpDepleted?.Invoke();
+
+        return true;
     }
 
     private void Die()
