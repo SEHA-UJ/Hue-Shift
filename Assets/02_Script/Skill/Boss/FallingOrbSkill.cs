@@ -44,7 +44,7 @@ public class FallingOrbSkill : BossSkill
         for (int i = 0; i < landPoints.Count; i++)
         {
             Vector3 spawnPoint = GetSpawnPoint(landPoints[i]);
-            Quaternion facing = Quaternion.LookRotation(landPoints[i], - spawnPoint);
+            Quaternion facing = Quaternion.LookRotation(landPoints[i] - spawnPoint);
 
             FallingOrb orb = Instantiate(prefab, spawnPoint, facing);
             Register(orb.gameObject);
