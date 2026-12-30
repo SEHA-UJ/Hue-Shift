@@ -16,7 +16,7 @@ public class OrbSkill : BossSkill
         GameObject prefab = data.CastPrefabs.Get(CastColor);
 
         if (prefab == null) return;
-
+        
         GameObject castPrefab = Instantiate(prefab, firePoint.position, firePoint.rotation);
         RegisterCast(castPrefab);
     }

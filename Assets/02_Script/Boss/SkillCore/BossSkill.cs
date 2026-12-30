@@ -37,7 +37,7 @@ public abstract class BossSkill : MonoBehaviour
         //발동
         PlayAnimation(Data.PerformAnim);
         yield return Perform();
-        DestroyAll(castVfxObjects);
+        RemoveCasts();
 
         // 후딜레이
         PlayAnimation(Data.RecoveryAnim);
@@ -56,13 +56,13 @@ public abstract class BossSkill : MonoBehaviour
         DestroyAll(castVfxObjects);
 
         if (Data == null || !Data.KeepSpawnedOnStagger)
-            DestroyAll(spawnedObjects);
+            RemoveCasts();
     }
 
     public void HandleDeath()
     {
         StopAllCoroutines();
-        DestroyAll(castVfxObjects);
+        RemoveCasts();
         DestroyAll(spawnedObjects);
     }
 
@@ -76,6 +76,10 @@ public abstract class BossSkill : MonoBehaviour
     protected void RegisterCast(GameObject cast)
     {
         castVfxObjects.Add(cast);
+
+        SpawnPopIn popIn = cast.GetComponent<SpawnPopIn>();
+        if (popIn != null)
+            popIn.Play();
     }
 
     // 아직 남아 있는 생성물 수
@@ -111,5 +115,22 @@ public abstract class BossSkill : MonoBehaviour
         }
 
         objects.Clear();
+    }
+
+    private void RemoveCasts()
+    {
+        for (int i = 0; i < castVfxObjects.Count; i++)
+        {
+            if (castVfxObjects[i] == null) continue;
+
+            DespawnPopOut popOut = castVfxObjects[i].GetComponent<DespawnPopOut>();
+
+            if (popOut != null)
+                popOut.Play();
+            else
+                Destroy(castVfxObjects[i]);
+        }
+
+        castVfxObjects.Clear();
     }
 }

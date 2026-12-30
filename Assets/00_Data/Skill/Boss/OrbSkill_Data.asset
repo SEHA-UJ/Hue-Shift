@@ -30,6 +30,6 @@ MonoBehaviour:
     blue: {fileID: 7498780460489068466, guid: cb3e5b20397b0d3479c98cf1a3f32ec4, type: 3}
     green: {fileID: 9078838353451464213, guid: e573b3543546e0448b5e25a98253e84d, type: 3}
   castPrefabs:
-    red: {fileID: 0}
-    blue: {fileID: 0}
-    green: {fileID: 0}
+    red: {fileID: 8237953960071673224, guid: 2dba4f5b3cebfd44ea214b34c32d26f2, type: 3}
+    blue: {fileID: 1237775662728902054, guid: 90f066ead3f539342abb867290c0991c, type: 3}
+    green: {fileID: 6232128304599054135, guid: afcff30a5118daa4ab3cba22fa8126b0, type: 3}
