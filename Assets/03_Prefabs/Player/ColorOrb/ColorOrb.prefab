@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8038361931520567282
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.58805025
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.7241943
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.a
+      value: 0.7529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.b
+      value: 0.3238992
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.9231101
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186126053012765424, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339236791689357815, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: scalingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339236791689357815, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339236791689357815, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2339236791689357815, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830211800774358435, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_Name
+      value: ColorOrb
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7409548389146121042, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4830211800774358435, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1367846295389643104}
+    - targetCorrespondingSourceObject: {fileID: 6203660886955277073, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8187104390293121552}
+  m_SourcePrefab: {fileID: 100100000, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+--- !u!1 &3208150204263977553 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4830211800774358435, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+  m_PrefabInstance: {fileID: 8038361931520567282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1367846295389643104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3208150204263977553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab2db1258430bc43b4f573ef1cc7dca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShaderColorSetter
+  targetColor: {r: 0.49661282, g: 0.8616352, b: 0.20863485, a: 1}
+  colorPropertyName: _Color
+--- !u!1 &4150677436465044707 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6203660886955277073, guid: d046d42d969f7b94283bfb8bf92048ef, type: 3}
+  m_PrefabInstance: {fileID: 8038361931520567282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8187104390293121552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4150677436465044707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab2db1258430bc43b4f573ef1cc7dca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShaderColorSetter
+  targetColor: {r: 1, g: 0.14217936, b: 0, a: 1}
+  colorPropertyName: _Color

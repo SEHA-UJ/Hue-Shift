@@ -57,6 +57,7 @@ public class SceneLoader : MonoBehaviour
         // try 안이 어떻게 끝나든 finally는 반드시 실행된다 → IsLoading이 true로 굳지 않는다
         try
         {
+            StartCoroutine(FadeAudio(AudioListener.volume, 0f, transition.FadeOutTime));
             yield return screen.FadeOut(transition.FadeColor, transition.FadeOutTime);
 
             // 일시정지 상태에서 나가도 새 씬은 정상 속도로
@@ -67,10 +68,12 @@ public class SceneLoader : MonoBehaviour
             else
                 yield return SceneManager.LoadSceneAsync(sceneName);
 
+            StartCoroutine(FadeAudio(0f, 1f, transition.FadeInTime));
             yield return screen.FadeIn(transition.FadeInTime);
         }
         finally
         {
+            AudioListener.volume = 1f;
             IsLoading = false;
             OnLoadFinished?.Invoke();
         }
@@ -117,5 +120,19 @@ public class SceneLoader : MonoBehaviour
         yield return loading;
 
         screen.HideLoading();
+    }
+
+    private IEnumerator FadeAudio(float from, float to, float duration)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            AudioListener.volume = Mathf.Lerp(from, to, elapsed / duration);
+            yield return null;
+        }
+
+        AudioListener.volume = to;
     }
 }
