@@ -53,10 +53,10 @@ public abstract class BossSkill : MonoBehaviour
     public void HandleStagger()
     {
         StopAllCoroutines();
-        DestroyAll(castVfxObjects);
+        RemoveCasts();
 
         if (Data == null || !Data.KeepSpawnedOnStagger)
-            RemoveCasts();
+            DestroyAll(spawnedObjects);
     }
 
     public void HandleDeath()

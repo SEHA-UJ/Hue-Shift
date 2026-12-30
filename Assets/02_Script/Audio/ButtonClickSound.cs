@@ -12,7 +12,7 @@ public class ButtonClickSound : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
         
-        Button[] buttons = GetComponentsInChildren<Button>();
+        Button[] buttons = GetComponentsInChildren<Button>(true);
 
         for (int i = 0; i < buttons.Length; i++)
             buttons[i].onClick.AddListener(PlayClick);
