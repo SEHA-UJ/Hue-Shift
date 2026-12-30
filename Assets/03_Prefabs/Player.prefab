@@ -726,7 +726,7 @@ MonoBehaviour:
     damage: 1
     speed: 10
     maxDistance: 10
-  attackCooldown: 1.5
+  attackCooldown: 1
 --- !u!114 &-356066285545562082
 MonoBehaviour:
   m_ObjectHideFlags: 0

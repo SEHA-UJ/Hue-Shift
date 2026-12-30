@@ -130,6 +130,10 @@ PrefabInstance:
       value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 7381597536414085750, guid: 4cfbd7c123bb0d94fa9782d9806e56ac, type: 3}
+      propertyPath: ShapeModule.radiusThickness
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381597536414085750, guid: 4cfbd7c123bb0d94fa9782d9806e56ac, type: 3}
       propertyPath: ShapeModule.m_SkinnedMeshRenderer
       value: 
       objectReference: {fileID: 2953870458757676191}
@@ -356,7 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cecca27b1e3e744b972e7b19a35fdbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyState
-  maxHp: 3
+  maxHp: 2
   myColor: 2
 --- !u!114 &-4118056690314935386
 MonoBehaviour:
@@ -373,7 +377,7 @@ MonoBehaviour:
   attack: {fileID: 6616687533680636837}
   detectRange: 10
   loseRange: 15
-  dieDuration: 1
+  dieDuration: 2
   deathEffect: {fileID: 3687957108038353402, guid: 4a27daf807181464abb41f29de728e72, type: 3}
 --- !u!114 &-2116232756589711300
 MonoBehaviour:
