@@ -39,8 +39,10 @@
 | 일반몹 - 해골 (파랑) | Mini Simple Characters | Skeleton | Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
 | 보스 모델·애니메이션 | Fire Demon | https://assetstore.unity.com/packages/3d/characters/creatures/fire-demon-43668 |
 | 레벨 디자인 (지형·장식) | Inferno World Free - Low Poly 3D Models | https://assetstore.unity.com/packages/3d/environments/fantasy/inferno-world-free-low-poly-3d-models-328402 |
-| 몬스터 아우라 이펙트  | Little Enchant Mesh VFX | https://assetstore.unity.com/packages/vfx/particles/little-enchant-mesh-vfx-247587#reviews |
+| 몬스터 아우라 이펙트  | Little Enchant Mesh VFX | https://assetstore.unity.com/packages/vfx/particles/little-enchant-mesh-vfx-247587|
 | 보스 페이즈 전환 이펙트  | URP/HDRP Shields VFX | https://assetstore.unity.com/packages/vfx/particles/urp-hdrp-shields-vfx-186549 |
+| 보스 오브 스킬 시전 이펙트 ㆍ플레이어 컬러 오브  | Stylized Fantasy Orb VFX – URP | https://assetstore.unity.com/packages/vfx/stylized-fantasy-orb-vfx-urp-378756 |
+
 
 
 ### 설치 방법
