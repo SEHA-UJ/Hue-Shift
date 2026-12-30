@@ -39,6 +39,9 @@
 | 일반몹 - 해골 (파랑) | Mini Simple Characters | Skeleton | Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
 | 보스 모델·애니메이션 | Fire Demon | https://assetstore.unity.com/packages/3d/characters/creatures/fire-demon-43668 |
 | 레벨 디자인 (지형·장식) | Inferno World Free - Low Poly 3D Models | https://assetstore.unity.com/packages/3d/environments/fantasy/inferno-world-free-low-poly-3d-models-328402 |
+| 몬스터 아우라 이펙트  | Little Enchant Mesh VFX | https://assetstore.unity.com/packages/vfx/particles/little-enchant-mesh-vfx-247587#reviews |
+| 보스 페이즈 전환 이펙트  | URP/HDRP Shields VFX | https://assetstore.unity.com/packages/vfx/particles/urp-hdrp-shields-vfx-186549 |
+
 
 ### 설치 방법
 1. 프로젝트를 Unity로 엽니다. (이 시점에는 모델이 비어 보이는 것이 정상입니다)
@@ -73,7 +76,8 @@
 |---|---|---|
 | Idle 클립 | Animation > Loop Time **체크** | 대기 반복 |
 | TakeDamage 클립 | Animation > Loop Time / Loop Pose **둘 다 체크** | 무력화 중 느린 휘청임 반복 |
-| CastSpell, Die 클립 | Animation > Loop Time **해제** | 페이즈 전환 / 사망 1회 재생 |
+| CastSpell 클립 | Animation > Clips + :: CastSpell_Start 0–10 / CastSpell_Loop 10-16 (Loop Time·Loop Pose 체크) / CastSpell_End 16-45 | 페이즈 전환: 시작 → 쉴드 유지 동안 반복 → 종료 |
+| Die 클립 분할 | Animation > Clips + :: Die_Start 0–9 / Die_Loop 9–24 (Loop Time·Loop Pose 체크) / Stagger 30–42 (Loop Time·Loop Pose 체크) | 사망: 서 있는 구간 → 반복하며 용암으로 가라앉음 / 무력화: 휘청임 반복 |
 | FireBreathAttack 클립 | Animation > Clips + :: Breath_Start 0–14 / Breath_Loop 14–27 (Loop Time·Loop Pose 체크) / Breath_End 27-35 | 오브 스킬 시작·반복·끝 |
 | CrushAttack 클립 | Animation > Clips + :: Crush_Ready 0–12 / Crush_Hold 12-16 (Loop Time·Loop Pose 체크) / Crush_Clap 16-40 | 지속 장판 준비·대기·발동 |
 | MeleeAttack02 클립 | Animation > Clips + :: Swipe_Ready 0-5 / Swipe_Hold 5-7 (Loop Time·Loop Pose 체크) / Swipe_Strike 7-35 | 낙하 스킬 준비·대기·발동 |

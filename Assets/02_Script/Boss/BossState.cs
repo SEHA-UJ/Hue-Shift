@@ -40,6 +40,8 @@ public class BossState : MonoBehaviour, IDamageable
     public event Action<ColorType> OnColorChanged;
     public event Action OnSubHpDepleted; // // 서브 HP가 0이 된 순간 → BossController가 무력화로
     public event Action OnDied;
+    public event Action OnBlockedHit;
+    public event Action OnPhaseAdvanced;
 
     void Awake()
     {
@@ -63,7 +65,14 @@ public class BossState : MonoBehaviour, IDamageable
 
     public bool TakeDamage(int amount, ColorType attackColor)
     {
-        if (isDead || isInvincible) return false;
+        if (isDead) return false;
+
+        if (isInvincible)
+        {
+            OnBlockedHit?.Invoke();
+            return false;
+        }
+
         if (!ColorRule.CanDamageEnemy(attackColor, CurrentColor)) return false;
 
         if (isStaggered)
@@ -113,6 +122,7 @@ public class BossState : MonoBehaviour, IDamageable
 
         NotifyColorChanged();
         OnSubHpChanged?.Invoke(CurrentSubHp, MaxSubHp);
+        OnPhaseAdvanced?.Invoke();
     }
 
     private int GetNextPhaseIndex()
