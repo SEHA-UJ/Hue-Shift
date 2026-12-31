@@ -16923,14 +16923,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
-    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
-      propertyPath: maxHp
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5807599375770797778, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
-      propertyPath: maxSubHp
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6879303314087118979, guid: b5cbf446cdec5bd48a02209effd1736d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
