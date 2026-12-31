@@ -59,8 +59,8 @@ Development Build 보스전 기준 프레임당 CPU 작업 1~2ms (60fps 유지),
 | 용도 | 에셋 | 링크 |
 |---|---|---|
 | 플레이어 모델·애니메이션 | Battle Wizard Poly Art | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/battle-wizard-poly-art-128097 |
-| 일반몹 - 데몬 (빨강) | [FreeTrail] Fantasy Monster 37 Game Ready Creatures | PixeliusVita | https://assetstore.unity.com/packages/3d/characters/creatures/freetrail-fantasy-monster-37-game-ready-creatures-pixeliusvita-382234 |
-| 일반몹 - 해골 (파랑) | Mini Simple Characters | Skeleton | Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
+| 일반몹 - 데몬 (빨강) | [FreeTrail] Fantasy Monster 37 Game Ready Creatures PixeliusVita https://assetstore.unity.com/packages/3d/characters/creatures/freetrail-fantasy-monster-37-game-ready-creatures-pixeliusvita-382234 |
+| 일반몹 - 해골 (파랑) | Mini Simple Characters Skeleton Free Demo | https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/mini-simple-characters-skeleton-free-demo-262897 |
 | 보스 모델·애니메이션 | Fire Demon | https://assetstore.unity.com/packages/3d/characters/creatures/fire-demon-43668 |
 | 레벨 디자인 (지형·장식) | Inferno World Free - Low Poly 3D Models | https://assetstore.unity.com/packages/3d/environments/fantasy/inferno-world-free-low-poly-3d-models-328402 |
 | 몬스터 아우라 이펙트  | Little Enchant Mesh VFX | https://assetstore.unity.com/packages/vfx/particles/little-enchant-mesh-vfx-247587|
