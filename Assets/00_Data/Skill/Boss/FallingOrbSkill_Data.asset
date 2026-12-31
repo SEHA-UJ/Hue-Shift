@@ -20,7 +20,7 @@ MonoBehaviour:
   keepSpawnedOnStagger: 0
   impactDelay: 0.2
   damage: 1
-  orbCount: 5
+  orbCount: 7
   dropHeight: 20
   fallAngle: 60
   fallTime: 2

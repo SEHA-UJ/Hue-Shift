@@ -43,7 +43,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        yaw += inputHandler.LookInput.x * lookSeneitivity;
+        yaw += inputHandler.LookInput.x * lookSeneitivity * ControlSettings.Sensitivity;
 
         Rotate();
         CheckGround();

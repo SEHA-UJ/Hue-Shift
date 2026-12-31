@@ -10,6 +10,7 @@ public class StagePanelUI : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject gameClearPanel;
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private GameObject settingPopup;
 
     void OnEnable()
     {
@@ -34,6 +35,10 @@ public class StagePanelUI : MonoBehaviour
 
         gameOverPanel.SetActive(isGameOver);
         gameClearPanel.SetActive(isGameClear);
+
+        if (!isPaused)
+            settingPopup.SetActive(false);
+            
         pausePanel.SetActive(isPaused);
 
         if (isGameClear || isGameOver || isPaused)
