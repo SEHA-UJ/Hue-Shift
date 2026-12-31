@@ -16,12 +16,11 @@ MonoBehaviour:
   performAnim: 
   recoveryAnim: 
   windupTime: 0.5
-  performDelay: 0
   recoveryTime: 0.5
   keepSpawnedOnStagger: 1
-  summonCount: 2
-  spawnInterval: 0.1
+  summonCount: 3
   maxAlive: 4
+  spawnInterval: 0.1
   navMeshSnapDistance: 2
   mobPrefabs:
     red: {fileID: 6623483758690978612, guid: ab1dbe82ad04ab34bac6d7db6cfe2115, type: 3}

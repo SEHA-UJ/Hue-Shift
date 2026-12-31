@@ -508,10 +508,10 @@ RectTransform:
   - {fileID: 1766522044844726543}
   - {fileID: 2262373137920508171}
   - {fileID: 3373787970086600979}
+  - {fileID: 7579616142749732812}
   - {fileID: 5176044538069591943}
   - {fileID: 6349740739064059191}
   - {fileID: 2289878516941866105}
-  - {fileID: 7579616142749732812}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -598,6 +598,7 @@ MonoBehaviour:
   gameOverPanel: {fileID: 3208111905520310600}
   gameClearPanel: {fileID: 3696978508925185016}
   pausePanel: {fileID: 7006013870236188725}
+  settingPopup: {fileID: 8688537398252981636}
 --- !u!82 &542028391062145773
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1441,6 +1442,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8007979414695980894, guid: 1154d785c3b26a042bbc4e7dbf951401, type: 3}
   m_PrefabInstance: {fileID: 1015652595994947435}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8688537398252981636 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8542114758984966895, guid: 1154d785c3b26a042bbc4e7dbf951401, type: 3}
+  m_PrefabInstance: {fileID: 1015652595994947435}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1250484340490501014
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1667,6 +1673,14 @@ PrefabInstance:
     - target: {fileID: 8020303712045104398, guid: c4d7acb80349b9f449b184eff091617d, type: 3}
       propertyPath: m_Name
       value: StageTitle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8265435121634997838, guid: c4d7acb80349b9f449b184eff091617d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8265435121634997838, guid: c4d7acb80349b9f449b184eff091617d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
