@@ -24,6 +24,17 @@ public class SceneCatalog : ScriptableObject
         }
     }
 
+    public int GetStageNumber(string sceneName)
+    {
+        for (int i = 0; i < stageScenes.Length; i++)
+        {
+            if (stageScenes[i].SceneName == sceneName)
+                return i + 1;
+        }
+
+        return 0;
+    }
+
     public bool TryGetNextStage(string currentScene, out string nextScene)
     {
         nextScene = "";

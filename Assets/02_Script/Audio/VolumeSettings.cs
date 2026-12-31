@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class VolumeSettings : MonoBehaviour
+public static class VolumeSettings
 {
     private const string BgmKey = "Volume_BGM";
     private const string SfxKey = "Volume_SFX";
