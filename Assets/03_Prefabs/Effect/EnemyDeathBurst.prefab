@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4264629378003867741}
   - component: {fileID: 8272667403711794487}
   m_Layer: 0
-  m_Name: TestDeath
+  m_Name: EnemyDeathBurst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
