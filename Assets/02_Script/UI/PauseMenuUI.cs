@@ -1,21 +1,23 @@
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PauseMenuUI : MonoBehaviour
 {
+    [Header("팝업")]
+    [SerializeField] private GameObject settingPopup;
+    
     [Header("버튼")]
     [SerializeField] private Button closeBtn;
     [SerializeField] private Button retryBtn;
     [SerializeField] private Button lobbyBtn;
-    // [SerializeField] private Button settingBtn;
+    [SerializeField] private Button settingBtn;
 
     void Awake()
     {
         closeBtn.onClick.AddListener(HandleCloseClicked);
         retryBtn.onClick.AddListener(HandleRetryClicked);
         lobbyBtn.onClick.AddListener(HandleLobbyClicked);
-        // settingBtn.onClick.AddListener();
+        settingBtn.onClick.AddListener(HandleSettingClicked);
     }
 
     private void HandleCloseClicked()
@@ -40,5 +42,10 @@ public class PauseMenuUI : MonoBehaviour
             return;
 
         StageManager.Current.GoToLobby();
+    }
+
+    private void HandleSettingClicked()
+    {
+        settingPopup.SetActive(true);
     }
 }
