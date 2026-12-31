@@ -21,6 +21,7 @@ public class StageTitleUI : MonoBehaviour
     {
         canvasGroup = GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
+        canvasGroup.blocksRaycasts = false;
     }
 
     // Start를 코루틴으로 쓰면 씬 시작과 동시에 연출이 순서대로 진행됨
