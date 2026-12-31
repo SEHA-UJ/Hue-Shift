@@ -1,8 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class GameManager : SingletonCore<GameManager>
 {
+    [Header("오디오")]
+    [SerializeField] private AudioMixer mainMixer; 
+    
     private SceneLoader loader;
     private GamePhase pendingPhase;   // 로딩 중에 새 씬이 알려준 Phase. 로딩이 끝나면 적용
 
@@ -26,6 +30,13 @@ public class GameManager : SingletonCore<GameManager>
         loader = GetComponent<SceneLoader>();
         loader.OnLoadStarted += HandleLoadStarted;
         loader.OnLoadFinished += HandleLoadFinished;
+    }
+
+    void Start()
+    {
+        if (Instance != this) return;
+
+        VolumeSettings.Load(mainMixer);
     }
 
     protected override void OnDestroy()
